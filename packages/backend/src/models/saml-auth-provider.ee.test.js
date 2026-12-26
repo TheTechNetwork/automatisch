@@ -10,6 +10,16 @@ import { createSamlAuthProvider } from '@/factories/saml-auth-provider.ee.js';
 import { createRoleMapping } from '@/factories/role-mapping.js';
 import { createRole } from '@/factories/role.js';
 
+vi.mock('uuid', () => ({
+  v4: vi.fn(),
+}));
+
+vi.mock('../helpers/axios-with-proxy.js', () => ({
+  default: {
+    post: vi.fn(),
+  },
+}));
+
 describe('SamlAuthProvider model', () => {
   it('tableName should return correct name', () => {
     expect(SamlAuthProvider.tableName).toBe('saml_auth_providers');
@@ -101,7 +111,7 @@ describe('SamlAuthProvider model', () => {
 
     const expectedConfig = {
       callbackUrl: 'https://automatisch.io/login/saml/sample-issuer/callback',
-      cert: 'sample-certificate',
+      idpCert: 'sample-certificate',
       entryPoint: 'https://example.com/saml',
       issuer: 'sample-issuer',
       signatureAlgorithm: 'sha256',
@@ -112,10 +122,6 @@ describe('SamlAuthProvider model', () => {
   });
 
   it('generateLogoutRequestBody should return a correctly encoded SAML logout request', () => {
-    vi.mock('uuid', () => ({
-      v4: vi.fn(),
-    }));
-
     // Mock Date to use fixed timestamp
     const mockDate = new Date('2024-01-01T10:00:00.000Z');
     vi.useFakeTimers();
@@ -157,12 +163,6 @@ describe('SamlAuthProvider model', () => {
   });
 
   it('terminateRemoteSession should send the correct POST request and return the response', async () => {
-    vi.mock('../helpers/axios-with-proxy.js', () => ({
-      default: {
-        post: vi.fn(),
-      },
-    }));
-
     const samlAuthProvider = new SamlAuthProvider();
 
     samlAuthProvider.entryPoint = 'https://example.com/saml';

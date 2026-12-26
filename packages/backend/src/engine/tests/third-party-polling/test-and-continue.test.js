@@ -7,7 +7,7 @@ import { createStep } from '@/factories/step.js';
 import { createConnection } from '@/factories/connection.js';
 import githubNewIssuesResponse from '../api-mocks/github-new-issues.json';
 
-describe.sequential('Third-party polling async test and continue', () => {
+describe('Third-party polling async test and continue', () => {
   let currentUser,
     flow,
     githubTriggerStep,

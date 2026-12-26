@@ -50,11 +50,6 @@ export default defineConfig({
           name: 'automatisch engine',
           pool: 'threads',
           fileParallelism: false,
-          poolOptions: {
-            threads: {
-              singleThread: true,
-            },
-          },
           setupFiles: ['./test/setup/global-engine-hooks.js'],
         },
       },
@@ -69,7 +64,6 @@ export default defineConfig({
       provider: 'v8',
       reportsDirectory: './coverage',
       reporter: ['text', 'lcov'],
-      all: true,
       include: [
         '**/src/controllers/**',
         '**/src/helpers/authenticate-api-token.ee.test.js',

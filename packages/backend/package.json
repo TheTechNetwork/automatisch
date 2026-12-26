@@ -28,7 +28,7 @@
     "@langchain/langgraph": "^0.4.2",
     "@langchain/openai": "^0.6.3",
     "@modelcontextprotocol/sdk": "1.13.1",
-    "@node-saml/passport-saml": "^4.0.4",
+    "@node-saml/passport-saml": "^5.1.1",
     "@rudderstack/rudder-sdk-node": "^1.1.2",
     "@sentry/node": "^7.42.0",
     "@sentry/tracing": "^7.42.0",
@@ -107,12 +107,13 @@
     "url": "https://github.com/automatisch/automatisch/issues"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "^3.2.4",
+    "@vitest/coverage-v8": "^5.1.2",
     "nock": "^14.0.10",
     "node-gyp": "^10.1.0",
     "nodemon": "^2.0.13",
     "supertest": "^6.3.3",
-    "vitest": "^3.2.4"
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   },
   "publishConfig": {
     "access": "public"
@@ -132,6 +133,7 @@
     "readable-stream": "npm:@unabandoned/readable-stream@^4.9.0",
     "send": "npm:@unabandoned/send@^2.1.0",
     "serve-static": "npm:@unabandoned/serve-static@^4.0.0",
-    "string_decoder": "npm:@unabandoned/string_decoder@^1.4.4"
+    "string_decoder": "npm:@unabandoned/string_decoder@^1.4.4",
+    "tar": "^7.5.24"
   }
 }

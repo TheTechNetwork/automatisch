@@ -85,7 +85,7 @@ class SamlAuthProvider extends Base {
   get config() {
     return {
       callbackUrl: this.loginCallBackUrl,
-      cert: this.certificate,
+      idpCert: this.certificate,
       entryPoint: this.entryPoint,
       issuer: this.issuer,
       signatureAlgorithm: this.signatureAlgorithm,

@@ -13,7 +13,7 @@ import User from '@/models/user.js';
 import Engine from '@/engine/index.js';
 import { DateTime } from 'luxon';
 
-describe.sequential(
+describe(
   'Third-party app (GitHub) polling async with delay until',
   () => {
     let currentUser,

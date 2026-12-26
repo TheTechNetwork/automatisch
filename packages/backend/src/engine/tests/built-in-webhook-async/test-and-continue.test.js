@@ -9,7 +9,7 @@ import { createStep } from '@/factories/step.js';
 import { createConnection } from '@/factories/connection.js';
 import { waitFlowWorkerJobs } from '@/test/workers/flow.js';
 
-describe.sequential('Built-in webhook async test and continue', () => {
+describe('Built-in webhook async test and continue', () => {
   let currentUser,
     flow,
     webhookAsyncStep,

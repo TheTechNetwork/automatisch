@@ -11,7 +11,7 @@ import { runFlowWorkerJobs } from '@/test/workers/flow.js';
 import appConfig from '@/config/app.js';
 import User from '@/models/user.js';
 
-describe.sequential('Scheduler app async', () => {
+describe('Scheduler app async', () => {
   let currentUser,
     flow,
     schedulerTriggerStep,
