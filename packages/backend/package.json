@@ -123,5 +123,15 @@
     ],
     "ext": "js"
   },
-  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e",
+  "resolutions": {
+    "buffer": "npm:@unabandoned/buffer@^6.0.9",
+    "color": "npm:@unabandoned/color@^5.2.0",
+    "color-convert": "npm:@unabandoned/color-convert@^3.3.0",
+    "color-string": "npm:@unabandoned/color-string@^2.3.0",
+    "readable-stream": "npm:@unabandoned/readable-stream@^4.9.0",
+    "send": "npm:@unabandoned/send@^2.1.0",
+    "serve-static": "npm:@unabandoned/serve-static@^4.0.0",
+    "string_decoder": "npm:@unabandoned/string_decoder@^1.4.4"
+  }
 }
