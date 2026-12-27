@@ -10,6 +10,20 @@ import findOrCreateUserBySamlIdentity from '@/helpers/find-or-create-user-by-sam
 
 const asyncNoop = async () => {};
 
+// passport-saml doesn't wait for these functions, so an error they throw would
+// be an unhandled rejection, which stops the whole server.
+const passErrorsToCallback =
+  (handler) =>
+  async (...args) => {
+    const done = args.at(-1);
+
+    try {
+      return await handler(...args);
+    } catch (error) {
+      return done(error);
+    }
+  };
+
 export default function configurePassport(app) {
   app.use(
     passport.initialize({
@@ -21,7 +35,7 @@ export default function configurePassport(app) {
     new MultiSamlStrategy(
       {
         passReqToCallback: true,
-        getSamlOptions: async function (request, done) {
+        getSamlOptions: passErrorsToCallback(async function (request, done) {
           // This is a workaround to avoid session logout which passport-saml enforces
           request.logout = asyncNoop;
           request.logOut = asyncNoop;
@@ -40,9 +54,9 @@ export default function configurePassport(app) {
           }
 
           return done(null, authProvider.config);
-        },
+        }),
       },
-      async function signonVerify(request, user, done) {
+      passErrorsToCallback(async function signonVerify(request, user, done) {
         const { issuer } = request.params;
         const notFoundIssuer = new Error('Issuer cannot be found!');
 
@@ -64,8 +78,8 @@ export default function configurePassport(app) {
         request.samlSessionId = user.sessionIndex;
 
         return done(null, foundUserWithIdentity);
-      },
-      async function logoutVerify(request, user, done) {
+      }),
+      passErrorsToCallback(async function logoutVerify(request, user, done) {
         const { issuer } = request.params;
         const notFoundIssuer = new Error('Issuer cannot be found!');
 
@@ -94,7 +108,7 @@ export default function configurePassport(app) {
         await accessToken.revoke();
 
         return done(null, foundUserWithIdentity);
-      }
+      })
     )
   );
 
