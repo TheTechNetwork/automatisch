@@ -14,7 +14,7 @@ import appConfig from '@/config/app.js';
 import User from '@/models/user.js';
 import { runFlowWorkerJobs, waitFlowWorkerJobs } from '@/test/workers/flow.js';
 
-describe.sequential('Built-in webhook app async with delay until', () => {
+describe('Built-in webhook app async with delay until', () => {
   let currentUser,
     flow,
     webhookAsyncStep,

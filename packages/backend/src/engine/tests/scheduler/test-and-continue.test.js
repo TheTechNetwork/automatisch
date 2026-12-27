@@ -7,7 +7,7 @@ import { createFlow } from '@/factories/flow.js';
 import { createStep } from '@/factories/step.js';
 import { DateTime } from 'luxon';
 
-describe.sequential('Scheduler app test and continue', () => {
+describe('Scheduler app test and continue', () => {
   let currentUser, flow, formatterStep, ntfyStep, ntfyConnection;
 
   beforeEach(async () => {

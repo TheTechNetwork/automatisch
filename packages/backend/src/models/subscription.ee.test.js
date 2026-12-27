@@ -92,7 +92,7 @@ describe('Subscription model', () => {
 
     it('should return true if subscription is cancelled and valid', async () => {
       const subscription = await createSubscription();
-      vi.spyOn(subscription, 'isCancelledAndValid').mockReturnValue(false);
+      vi.spyOn(subscription, 'isCancelledAndValid', 'get').mockReturnValue(false);
 
       expect(subscription.isValid).toBe(true);
     });

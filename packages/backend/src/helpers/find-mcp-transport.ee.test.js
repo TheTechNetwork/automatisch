@@ -8,7 +8,7 @@ import { createMcpServer } from '@/factories/mcp-server.js';
 import { createMcpSession } from '@/factories/mcp-session.js';
 
 vi.mock('@modelcontextprotocol/sdk/server/streamableHttp.js', () => ({
-  StreamableHTTPServerTransport: vi.fn().mockImplementation(() => ({})),
+  StreamableHTTPServerTransport: vi.fn(function () {}),
 }));
 
 describe('find-mcp-transport middleware', () => {

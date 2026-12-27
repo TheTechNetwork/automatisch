@@ -8,7 +8,7 @@ import { createFlow } from '@/factories/flow.js';
 import { createStep } from '@/factories/step.js';
 import { createConnection } from '@/factories/connection.js';
 
-describe.sequential('Built-in webhook sync test and continue', () => {
+describe('Built-in webhook sync test and continue', () => {
   let currentUser,
     flow,
     webhookSyncStep,
