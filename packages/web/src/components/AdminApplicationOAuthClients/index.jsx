@@ -50,7 +50,12 @@ function AdminApplicationOAuthClients(props) {
             to={URLS.ADMIN_APP_AUTH_CLIENT(appKey, client.id)}
           >
             <CardContent>
-              <Stack direction="row" justifyContent="space-between">
+              <Stack
+                direction="row"
+                sx={{
+                  justifyContent: 'space-between',
+                }}
+              >
                 <Typography variant="h6" noWrap>
                   {client.name}
                 </Typography>
@@ -69,7 +74,12 @@ function AdminApplicationOAuthClients(props) {
           </CardActionArea>
         </Card>
       ))}
-      <Stack justifyContent="flex-end" direction="row">
+      <Stack
+        direction="row"
+        sx={{
+          justifyContent: 'flex-end',
+        }}
+      >
         <Link to={URLS.ADMIN_APP_AUTH_CLIENTS_CREATE(appKey)}>
           <Button
             variant="contained"

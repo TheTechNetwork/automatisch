@@ -24,26 +24,29 @@
     "url": "https://github.com/automatisch/automatisch/issues"
   },
   "devDependencies": {
-    "@faker-js/faker": "^8.2.0",
-    "@playwright/test": "1.49.0",
-    "objection": "^3.1.5"
+    "@faker-js/faker": "^10.6.0",
+    "@playwright/test": "1.66.1",
+    "objection": "^4.4.6"
   },
   "dependencies": {
-    "axios": "^1.6.0",
-    "dotenv": "^16.3.1",
-    "eslint": "^8.13.0",
-    "eslint-config-prettier": "^8.3.0",
-    "eslint-plugin-prettier": "^4.0.0",
-    "knex": "^2.4.0",
-    "luxon": "^3.4.4",
-    "micro": "^10.0.1",
-    "pg": "^8.12.0",
-    "prettier": "^2.5.1"
+    "@eslint/js": "^10.0.1",
+    "axios": "^1.23.0",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "knex": "^3.3.0",
+    "luxon": "^3.7.2",
+    "pg": "^8.23.1",
+    "prettier": "^3.10.3"
   },
   "resolutions": {
     "color-convert": "npm:@unabandoned/color-convert@^3.3.0",
     "debug": "npm:@unabandoned/debug@^5.0.0",
     "http-errors": "npm:@unabandoned/http-errors@^3.0.0",
     "mime-types": "npm:@unabandoned/mime-types@^4.0.0"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

@@ -36,11 +36,18 @@ function ExecutionStepId(props) {
   );
 
   return (
-    <Box sx={{ display: 'flex' }} gridArea="id">
+    <Box
+      sx={{
+        gridArea: 'id',
+        display: 'flex',
+      }}
+    >
       <Typography
         data-test="execution-step-id"
         variant="caption"
-        fontWeight="bold"
+        sx={{
+          fontWeight: 'bold',
+        }}
       >
         {formatMessage('executionStep.id', { id })}
       </Typography>
@@ -116,7 +123,12 @@ function ExecutionStep(props) {
   return (
     <Wrapper elevation={1} data-test="execution-step">
       <Header>
-        <Stack direction="row" gap={3}>
+        <Stack
+          direction="row"
+          sx={{
+            gap: 3,
+          }}
+        >
           <AppIconWrapper>
             <AppIconStatusIconWrapper>
               <AppIcon
@@ -128,16 +140,23 @@ function ExecutionStep(props) {
             </AppIconStatusIconWrapper>
           </AppIconWrapper>
 
-          <Metadata flex="1">
+          <Metadata sx={{ flex: '1' }}>
             <ExecutionStepId id={executionStep.step.id} />
 
-            <Box flex="1" gridArea="step">
+            <Box
+              sx={{
+                flex: '1',
+                gridArea: 'step',
+              }}
+            >
               <Typography
                 component={Stack}
                 direction="row"
                 variant="stepApp"
-                alignItems="center"
-                gap={0.5}
+                sx={{
+                  alignItems: 'center',
+                  gap: 0.5,
+                }}
               >
                 <Chip
                   data-test="step-type"
@@ -155,9 +174,11 @@ function ExecutionStep(props) {
             </Box>
 
             <Box
-              display="flex"
-              justifyContent={['left', 'right']}
-              gridArea="date"
+              sx={{
+                display: 'flex',
+                justifyContent: ['left', 'right'],
+                gridArea: 'date',
+              }}
             >
               <ExecutionStepDate createdAt={executionStep.createdAt} />
             </Box>

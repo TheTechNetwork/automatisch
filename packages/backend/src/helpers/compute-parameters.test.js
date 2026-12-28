@@ -48,12 +48,12 @@ describe('Compute parameters helper', () => {
     executionStepThree = await createExecutionStep({
       dataOut: {
         step3Key1: 'plain text value for step3Key1',
-        // eslint-disable-next-line no-loss-of-precision
+         
         step3Key2: 123123,
         step3Key3: '123123',
         step3Key4: {
           step3Key4ChildKey1: 'plain text value for step3Key3ChildKey1',
-          // eslint-disable-next-line no-loss-of-precision
+           
           step3Key4ChildKey2: 123123,
           step3Key4ChildKey3: '123123',
           step3Key4ChildKey4: ['value1', 'value2'],

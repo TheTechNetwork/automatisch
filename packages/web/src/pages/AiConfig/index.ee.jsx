@@ -1,4 +1,4 @@
-import LoadingButton from '@mui/lab/LoadingButton';
+import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import Skeleton from '@mui/material/Skeleton';
@@ -56,14 +56,32 @@ export default function AiConfig() {
 
   return (
     <Container sx={{ py: 3, display: 'flex', justifyContent: 'center' }}>
-      <Grid container item xs={12} sm={10} md={9}>
-        <Grid item xs={12} sx={{ mb: [2, 5] }}>
+      <Grid
+        container
+        size={{
+          xs: 12,
+          sm: 10,
+          md: 9,
+        }}
+      >
+        <Grid sx={{ mb: [2, 5] }} size={12}>
           <PageTitle>{formatMessage('aiConfigPage.title')}</PageTitle>
         </Grid>
 
-        <Grid item xs={12} justifyContent="flex-end" sx={{ pt: 5 }}>
+        <Grid
+          size={12}
+          sx={{
+            justifyContent: 'flex-end',
+            pt: 5,
+          }}
+        >
           {configLoading && (
-            <Stack direction="column" gap={2}>
+            <Stack
+              direction="column"
+              sx={{
+                gap: 2,
+              }}
+            >
               <Skeleton variant="rounded" height={55} />
               <Skeleton variant="rounded" height={55} />
               <Skeleton variant="rounded" height={45} />
@@ -71,7 +89,12 @@ export default function AiConfig() {
           )}
           {!configLoading && (
             <Form onSubmit={handleAiConfigUpdate} defaultValues={defaultValues}>
-              <Stack direction="column" gap={2}>
+              <Stack
+                direction="column"
+                sx={{
+                  gap: 2,
+                }}
+              >
                 <Typography variant="h4" gutterBottom={true}>
                   {formatMessage('aiConfigPage.subtitle')}
                 </Typography>
@@ -110,7 +133,7 @@ export default function AiConfig() {
                   {formatMessage('aiConfigPage.apiKeyPersistenceNote')}
                 </Alert>
 
-                <LoadingButton
+                <Button
                   type="submit"
                   variant="contained"
                   color="primary"
@@ -119,7 +142,7 @@ export default function AiConfig() {
                   data-test="update-button"
                 >
                   {formatMessage('aiConfigPage.submit')}
-                </LoadingButton>
+                </Button>
               </Stack>
             </Form>
           )}

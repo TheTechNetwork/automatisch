@@ -185,7 +185,12 @@ export default function AgentChat({ agentId, messages, onMessagesChange }) {
         {isLoading && (
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
             <CircularProgress size={20} />
-            <Typography variant="body2" color="text.secondary">
+            <Typography
+              variant="body2"
+              sx={{
+                color: 'text.secondary',
+              }}
+            >
               {formatMessage('agent.chat.thinking')}
             </Typography>
           </Box>

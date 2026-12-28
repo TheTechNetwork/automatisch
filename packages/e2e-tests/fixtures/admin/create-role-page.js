@@ -1,7 +1,6 @@
 import { expect } from '@playwright/test';
 
 const { AuthenticatedPage } = require('../authenticated-page');
-const { RoleConditionsModal } = require('./role-conditions-modal');
 
 export class AdminCreateRolePage extends AuthenticatedPage {
   screenshotPath = '/admin/create-role';

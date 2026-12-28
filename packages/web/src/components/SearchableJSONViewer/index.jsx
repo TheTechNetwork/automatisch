@@ -32,7 +32,11 @@ const SearchableJSONViewer = ({ data }) => {
 
   return (
     <>
-      <Box my={2}>
+      <Box
+        sx={{
+          my: 2,
+        }}
+      >
         <SearchInput onChange={onSearchChange} />
       </Box>
       {filteredData && <JSONViewer data={filteredData} />}

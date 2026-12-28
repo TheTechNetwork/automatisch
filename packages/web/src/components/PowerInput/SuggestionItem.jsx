@@ -5,7 +5,7 @@ import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
 
 const SuggestionItem = (props) => {
-  const { index, style, data, onSuggestionClick } = props;
+  const { index, style, data, onSuggestionClick, ariaAttributes } = props;
   const suboption = data[index];
   return (
     <ListItemButton
@@ -13,21 +13,24 @@ const SuggestionItem = (props) => {
       divider
       onClick={() => onSuggestionClick(suboption)}
       data-test="power-input-suggestion-item"
-      key={index}
       style={style}
+      {...ariaAttributes}
     >
       <ListItemText
         primary={suboption.label}
-        primaryTypographyProps={{
-          variant: 'subtitle1',
-          title: 'Property name',
-          sx: { fontWeight: 700 },
-        }}
         secondary={suboption.sampleValue || ''}
-        secondaryTypographyProps={{
-          variant: 'subtitle2',
-          title: 'Sample value',
-          noWrap: true,
+        slotProps={{
+          primary: {
+            variant: 'subtitle1',
+            title: 'Property name',
+            sx: { fontWeight: 700 },
+          },
+
+          secondary: {
+            variant: 'subtitle2',
+            title: 'Sample value',
+            noWrap: true,
+          },
         }}
       />
     </ListItemButton>
@@ -44,6 +47,7 @@ SuggestionItem.propTypes = {
     }),
   ).isRequired,
   onSuggestionClick: PropTypes.func.isRequired,
+  ariaAttributes: PropTypes.object,
 };
 
 export default SuggestionItem;

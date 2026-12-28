@@ -39,7 +39,15 @@ export default function Execution() {
     <Container sx={{ py: 3 }}>
       <ExecutionHeader execution={execution?.data} />
 
-      <Grid container item sx={{ mt: 2, mb: [2, 5] }} rowGap={3}>
+      <Grid
+        container
+        size={12}
+        sx={{
+          rowGap: 3,
+          mt: 2,
+          mb: [2, 5],
+        }}
+      >
         {!isExecutionStepsLoading && !data?.pages?.[0].data.length && (
           <Alert severity="warning" sx={{ flex: 1 }}>
             <AlertTitle>{formatMessage('execution.noDataTitle')}</AlertTitle>

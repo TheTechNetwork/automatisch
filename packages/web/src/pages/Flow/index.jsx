@@ -11,10 +11,8 @@ export default function Flow() {
   return (
     <Box sx={{ py: 3 }}>
       <Container>
-        <Grid container>
-          <Grid item xs>
-            {flowId}
-          </Grid>
+        <Grid container size={12}>
+          <Grid size="grow">{flowId}</Grid>
         </Grid>
       </Container>
     </Box>

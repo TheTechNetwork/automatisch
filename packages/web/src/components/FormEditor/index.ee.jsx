@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { useFieldArray } from 'react-hook-form';
 import PropTypes from 'prop-types';
-import LoadingButton from '@mui/lab/LoadingButton';
+import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import Paper from '@mui/material/Paper';
 import Divider from '@mui/material/Divider';
@@ -38,9 +38,19 @@ function FormEditor({
     (isDirty !== undefined && !isDirty);
 
   return (
-    <Stack direction="column" gap={3} sx={{ position: 'relative' }}>
+    <Stack
+      direction="column"
+      sx={{
+        gap: 3,
+        position: 'relative',
+      }}
+    >
       <Paper variant="outlined" sx={{ p: 3, borderRadius: 2 }}>
-        <Stack gap={2}>
+        <Stack
+          sx={{
+            gap: 2,
+          }}
+        >
           <TextField
             required={true}
             name="name"
@@ -81,7 +91,13 @@ function FormEditor({
             <Typography variant="h6" sx={{ mb: 2 }}>
               {formatMessage('formEditor.fields')}
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            <Typography
+              variant="body2"
+              sx={{
+                color: 'text.secondary',
+                mb: 2,
+              }}
+            >
               {formatMessage('formEditor.fieldsHelperText')}
             </Typography>
 
@@ -97,8 +113,10 @@ function FormEditor({
             <Stack
               direction="row"
               spacing={2}
-              alignItems="center"
-              sx={{ mt: 2 }}
+              sx={{
+                alignItems: 'center',
+                mt: 2,
+              }}
             >
               <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                 {formatMessage('formEditor.addField')}
@@ -124,7 +142,7 @@ function FormEditor({
         </Stack>
       </Paper>
 
-      <LoadingButton
+      <Button
         data-test="submit-form-editor-button"
         type="submit"
         variant="contained"
@@ -134,7 +152,7 @@ function FormEditor({
         disabled={isSubmitDisabled}
       >
         {formatMessage(`${translationPrefix}.buttonSubmit`)}
-      </LoadingButton>
+      </Button>
     </Stack>
   );
 }

@@ -135,7 +135,9 @@ function ArraySubfieldConfig({ control, parentIndex, fieldIndex }) {
                 key={field.id}
                 direction="row"
                 spacing={2}
-                alignItems="center"
+                sx={{
+                  alignItems: 'center',
+                }}
               >
                 <TextField
                   name={`fields.${parentIndex}.fields.${fieldIndex}.options.${optionIndex}.value`}
@@ -164,8 +166,10 @@ function ArraySubfieldConfig({ control, parentIndex, fieldIndex }) {
             <Stack
               direction="row"
               spacing={2}
-              alignItems="center"
-              sx={{ mt: 1 }}
+              sx={{
+                alignItems: 'center',
+                mt: 1,
+              }}
             >
               <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                 {formatMessage('formEditor.addOption')}
@@ -303,7 +307,13 @@ function FieldRow({ index, remove, control }) {
       }}
     >
       <Stack spacing={2}>
-        <Stack direction="row" spacing={2} alignItems="flex-start">
+        <Stack
+          direction="row"
+          spacing={2}
+          sx={{
+            alignItems: 'flex-start',
+          }}
+        >
           <Box sx={{ flex: 1 }}>
             <Stack spacing={2}>
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
@@ -416,7 +426,9 @@ function FieldRow({ index, remove, control }) {
                         key={field.id}
                         direction="row"
                         spacing={2}
-                        alignItems="center"
+                        sx={{
+                          alignItems: 'center',
+                        }}
                       >
                         <TextField
                           name={`fields.${index}.options.${optionIndex}.value`}
@@ -446,8 +458,10 @@ function FieldRow({ index, remove, control }) {
                     <Stack
                       direction="row"
                       spacing={2}
-                      alignItems="center"
-                      sx={{ mt: 1 }}
+                      sx={{
+                        alignItems: 'center',
+                        mt: 1,
+                      }}
                     >
                       <Typography
                         variant="body2"
@@ -480,9 +494,11 @@ function FieldRow({ index, remove, control }) {
                         type="number"
                         fullWidth
                         defaultValue={0}
-                        inputProps={{
-                          min: 0,
-                          max: maxItems != null ? maxItems : undefined,
+                        slotProps={{
+                          htmlInput: {
+                            min: 0,
+                            max: maxItems != null ? maxItems : undefined,
+                          },
                         }}
                         error={!!arrayConstraintError}
                         helperText={arrayConstraintError || undefined}
@@ -500,8 +516,10 @@ function FieldRow({ index, remove, control }) {
                         type="number"
                         fullWidth
                         defaultValue={1}
-                        inputProps={{
-                          min: minItems != null ? Math.max(1, minItems) : 1,
+                        slotProps={{
+                          htmlInput: {
+                            min: minItems != null ? Math.max(1, minItems) : 1,
+                          },
                         }}
                         error={!!arrayConstraintError}
                         helperText={arrayConstraintError || undefined}
@@ -626,7 +644,12 @@ function FieldRow({ index, remove, control }) {
                             />
                           </Stack>
 
-                          <Stack direction="row" justifyContent="flex-end">
+                          <Stack
+                            direction="row"
+                            sx={{
+                              justifyContent: 'flex-end',
+                            }}
+                          >
                             <IconButton
                               size="small"
                               onClick={() => removeArrayField(fieldIndex)}
@@ -648,8 +671,10 @@ function FieldRow({ index, remove, control }) {
                     <Stack
                       direction="row"
                       spacing={2}
-                      alignItems="center"
-                      sx={{ mt: 1 }}
+                      sx={{
+                        alignItems: 'center',
+                        mt: 1,
+                      }}
                     >
                       <Typography
                         variant="body2"

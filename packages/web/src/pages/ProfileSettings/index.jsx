@@ -131,12 +131,25 @@ function ProfileSettings() {
 
   return (
     <Container sx={{ py: 3, display: 'flex', justifyContent: 'center' }}>
-      <Grid container item xs={12} sm={9} md={8} lg={6}>
-        <Grid item xs={12} sx={{ mb: [2, 5] }}>
+      <Grid
+        container
+        size={{
+          xs: 12,
+          sm: 9,
+          md: 8,
+          lg: 6,
+        }}
+      >
+        <Grid sx={{ mb: [2, 5] }} size={12}>
           <PageTitle>{formatMessage('profileSettings.title')}</PageTitle>
         </Grid>
 
-        <Grid item xs={12} justifyContent="flex-end">
+        <Grid
+          size={12}
+          sx={{
+            justifyContent: 'flex-end',
+          }}
+        >
           <StyledForm
             defaultValues={{
               ...currentUser,
@@ -186,7 +199,13 @@ function ProfileSettings() {
           />
         </Grid>
 
-        <Grid item xs={12} justifyContent="flex-end" sx={{ pt: 3 }}>
+        <Grid
+          size={12}
+          sx={{
+            justifyContent: 'flex-end',
+            pt: 3,
+          }}
+        >
           <StyledForm
             defaultValues={{
               currentPassword: '',
@@ -265,7 +284,13 @@ function ProfileSettings() {
           />
         </Grid>
 
-        <Grid item xs={12} justifyContent="flex-end" sx={{ pt: 5 }}>
+        <Grid
+          size={12}
+          sx={{
+            justifyContent: 'flex-end',
+            pt: 5,
+          }}
+        >
           <Alert variant="outlined" severity="error">
             <AlertTitle>
               {formatMessage('profileSettings.deleteMyAccount')}

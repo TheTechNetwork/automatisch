@@ -87,26 +87,43 @@ export default function Executions() {
   return (
     <Box sx={{ py: 3 }}>
       <Container>
-        <Grid container sx={{ mb: [0, 3] }} columnSpacing={1.5} rowSpacing={3}>
+        <Grid
+          container
+          size={12}
+          sx={{ mb: [0, 3] }}
+          columnSpacing={1.5}
+          rowSpacing={3}
+        >
           <Grid
             container
-            item
-            xs
-            sm
-            alignItems="center"
-            order={{ xs: 0, height: 80 }}
+            size={{
+              xs: 'grow',
+              sm: 'grow',
+            }}
+            sx={{
+              alignItems: 'center',
+              height: 56,
+            }}
           >
             <PageTitle>{formatMessage('executions.title')}</PageTitle>
           </Grid>
 
-          <Grid item xs={12} md="auto" order={{ xs: 2, md: 1 }}>
+          <Grid
+            size={{
+              xs: 12,
+              md: 'auto',
+            }}
+            sx={{
+              order: { xs: 2, md: 1 },
+            }}
+          >
             <SearchInput onChange={onSearchChange} value={searchValue} />
           </Grid>
         </Grid>
 
         <Divider sx={{ mt: [2, 0], mb: 2 }} />
 
-        <Grid item xs={12}>
+        <Grid size={12}>
           <ExecutionFilters />
         </Grid>
 

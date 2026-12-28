@@ -112,12 +112,22 @@ export default function UserList() {
 
                   <TableCell>
                     <Typography variant="subtitle2" data-test="user-status">
-                      <Chip label={user.status} variant="outlined" color={user.status === 'active' ? 'success' : 'warning'} />
+                      <Chip
+                        label={user.status}
+                        variant="outlined"
+                        color={user.status === 'active' ? 'success' : 'warning'}
+                      />
                     </Typography>
                   </TableCell>
 
                   <TableCell>
-                    <Stack direction="row" gap={1} justifyContent="right">
+                    <Stack
+                      direction="row"
+                      sx={{
+                        gap: 1,
+                        justifyContent: 'right',
+                      }}
+                    >
                       <IconButton
                         size="small"
                         component={Link}

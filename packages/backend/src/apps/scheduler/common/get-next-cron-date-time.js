@@ -1,8 +1,8 @@
 import { DateTime } from 'luxon';
-import cronParser from 'cron-parser';
+import { CronExpressionParser } from 'cron-parser';
 
 export default function getNextCronDateTime(cronString) {
-  const cronDate = cronParser.parseExpression(cronString);
+  const cronDate = CronExpressionParser.parse(cronString);
   const matchingNextCronDateTime = cronDate.next();
   const matchingNextDateTime = DateTime.fromJSDate(
     matchingNextCronDateTime.toDate()

@@ -1,9 +1,8 @@
-import FormControl from '@mui/joy/FormControl';
-import FormLabel from '@mui/joy/FormLabel';
+import FormControl from '@mui/material/FormControl';
 import { TimePicker } from '@mui/x-date-pickers/TimePicker';
 import PropTypes from 'prop-types';
 
-import ThemeProvider from 'components/ThemeProvider';
+import { FormLabel, pickerTextFieldSx } from '../style';
 
 function TimeField({
   name,
@@ -14,48 +13,22 @@ function TimeField({
   readonly = false,
 }) {
   return (
-    <FormControl required={required} disabled={readonly}>
+    <FormControl fullWidth required={required} disabled={readonly}>
       <FormLabel>{label}</FormLabel>
-      <ThemeProvider>
-        <TimePicker
-          defaultValue={defaultValue}
-          disabled={readonly}
-          format={format}
-          slotProps={{
-            textField: {
-              name,
-              required,
-              fullWidth: true,
-              size: 'small',
-              sx: {
-                '& .MuiOutlinedInput-root': {
-                  borderRadius: '8px',
-                  backgroundColor: '#fff',
-                  fontSize: '0.875rem',
-                  '& fieldset': {
-                    borderColor: 'rgba(0, 0, 0, 0.23)',
-                    borderWidth: '1px',
-                  },
-                  '&:hover fieldset': {
-                    borderColor: 'rgba(0, 0, 0, 0.32)',
-                  },
-                  '&.Mui-focused fieldset': {
-                    borderColor: 'primary.main',
-                    borderWidth: '2px',
-                  },
-                  '&.Mui-disabled': {
-                    backgroundColor: 'rgba(0, 0, 0, 0.05)',
-                  },
-                },
-                '& .MuiInputBase-input': {
-                  padding: '8px 12px',
-                  fontSize: '0.875rem',
-                },
-              },
-            },
-          }}
-        />
-      </ThemeProvider>
+      <TimePicker
+        defaultValue={defaultValue}
+        disabled={readonly}
+        format={format}
+        slotProps={{
+          textField: {
+            name,
+            required,
+            fullWidth: true,
+            size: 'small',
+            sx: pickerTextFieldSx,
+          },
+        }}
+      />
     </FormControl>
   );
 }

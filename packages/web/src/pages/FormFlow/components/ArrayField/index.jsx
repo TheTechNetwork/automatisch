@@ -1,14 +1,15 @@
 import * as React from 'react';
 import { v4 as uuidv4 } from 'uuid';
-import Stack from '@mui/joy/Stack';
-import Box from '@mui/joy/Box';
-import IconButton from '@mui/joy/IconButton';
-import Typography from '@mui/joy/Typography';
+import Stack from '@mui/material/Stack';
+import Box from '@mui/material/Box';
+import IconButton from '@mui/material/IconButton';
+import Typography from '@mui/material/Typography';
 import RemoveIcon from '@mui/icons-material/Remove';
 import AddIcon from '@mui/icons-material/Add';
-import Divider from '@mui/joy/Divider';
+import Divider from '@mui/material/Divider';
 import PropTypes from 'prop-types';
 
+import { addButtonSx } from '../../style';
 import ArrayFieldEntry from './ArrayFieldEntry';
 
 function ArrayField(props) {
@@ -94,7 +95,13 @@ function ArrayField(props) {
     <Stack spacing={2}>
       {items.map((item, index) => (
         <React.Fragment key={item.__id}>
-          <Stack direction="row" spacing={2} alignItems="flex-start">
+          <Stack
+            direction="row"
+            spacing={2}
+            sx={{
+              alignItems: 'flex-start',
+            }}
+          >
             <Box sx={{ flex: 1 }}>
               <ArrayFieldEntry
                 fields={fields}
@@ -113,9 +120,9 @@ function ArrayField(props) {
                 }}
               >
                 <IconButton
-                  size="sm"
-                  variant="plain"
-                  color="danger"
+                  size="small"
+                  color="error"
+                  aria-label="Remove item"
                   onClick={() => removeItem(index)}
                 >
                   <RemoveIcon />
@@ -128,11 +135,23 @@ function ArrayField(props) {
       ))}
 
       {canAdd && (
-        <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 1 }}>
-          <IconButton size="sm" variant="soft" onClick={addItem}>
+        <Stack
+          direction="row"
+          spacing={1}
+          sx={{
+            alignItems: 'center',
+            mt: 1,
+          }}
+        >
+          <IconButton
+            size="small"
+            aria-label="Add item"
+            onClick={addItem}
+            sx={addButtonSx}
+          >
             <AddIcon />
           </IconButton>
-          <Typography level="body-sm" sx={{ color: 'text.secondary' }}>
+          <Typography variant="subtitle2" sx={{ color: 'text.secondary' }}>
             Add item
           </Typography>
         </Stack>

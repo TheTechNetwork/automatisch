@@ -42,7 +42,11 @@ export default function TemplatesDialog(props) {
       </IconButton>
 
       <DialogContent>
-        <DialogContentText mb={2}>
+        <DialogContentText
+          sx={{
+            mb: 2,
+          }}
+        >
           {templates?.meta.count !== 0 &&
             formatMessage('templatesDialog.description')}
 

@@ -10,7 +10,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import {
   ReactFlow,
   useEdgesState,
-  applyNodeChanges,
+  useNodesState,
   PanOnScrollMode,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
@@ -48,8 +48,8 @@ const Editor = ({ flow }) => {
   const { mutateAsync: updateFlow } = useUpdateFlow(flow?.id);
   const queryClient = useQueryClient();
 
-  const [nodes, setNodes] = useState([]);
-  const [edges, setEdges, onEdgesChange] = useEdgesState();
+  const [nodes, setNodes, onNodesChange] = useNodesState([]);
+  const [edges, setEdges, onEdgesChange] = useEdgesState([]);
   const [selectedStepId, setSelectedStepId] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [containerHeight, setContainerHeight] = useState(null);
@@ -151,13 +151,6 @@ const Editor = ({ flow }) => {
   const onStepAddDebounced = useMemo(
     () => debounce(onStepAdd, 300),
     [onStepAdd],
-  );
-
-  const onNodesChange = useCallback(
-    (changes) => {
-      setNodes((oldNodes) => applyNodeChanges(changes, oldNodes));
-    },
-    [setNodes],
   );
 
   const onStepSelect = useCallback((stepId) => {

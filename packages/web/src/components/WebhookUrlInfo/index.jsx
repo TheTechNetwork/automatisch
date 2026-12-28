@@ -14,11 +14,21 @@ function WebhookUrlInfo(props) {
 
   return (
     <Alert icon={false} color="info" {...alertProps}>
-      <Typography variant="body2" textAlign="center">
+      <Typography
+        variant="body2"
+        sx={{
+          textAlign: 'center',
+        }}
+      >
         <FormattedMessage id="webhookUrlInfo.title" />
       </Typography>
 
-      <Typography variant="body1" textAlign="center">
+      <Typography
+        variant="body1"
+        sx={{
+          textAlign: 'center',
+        }}
+      >
         <FormattedMessage id="webhookUrlInfo.description" />
       </Typography>
 

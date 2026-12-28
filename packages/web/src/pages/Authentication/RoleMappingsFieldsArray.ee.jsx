@@ -40,15 +40,19 @@ function RoleMappingsFieldArray() {
           <Stack
             direction="row"
             spacing={2}
-            alignItems="flex-start"
-            pb={1.5}
-            pt={0.5}
+            sx={{
+              alignItems: 'flex-start',
+              pb: 1.5,
+              pt: 0.5,
+            }}
           >
             <Stack
               direction={{ xs: 'column', md: 'row' }}
               spacing={2}
-              alignItems="stretch"
-              sx={{ flex: 1 }}
+              sx={{
+                alignItems: 'stretch',
+                flex: 1,
+              }}
             >
               <TextField
                 name={`roleMappings.${index}.remoteRoleName`}

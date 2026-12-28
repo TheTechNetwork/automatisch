@@ -1,7 +1,7 @@
-import FormControl from '@mui/joy/FormControl';
-import FormLabel from '@mui/joy/FormLabel';
-import Textarea from '@mui/joy/Textarea';
+import FormControl from '@mui/material/FormControl';
 import PropTypes from 'prop-types';
+
+import { FormLabel, Input } from '../style';
 
 function MultilineField({
   name,
@@ -12,9 +12,10 @@ function MultilineField({
   minRows = 3,
 }) {
   return (
-    <FormControl required={required} disabled={readonly}>
+    <FormControl fullWidth required={required} disabled={readonly}>
       <FormLabel>{label}</FormLabel>
-      <Textarea
+      <Input
+        multiline
         name={name}
         defaultValue={defaultValue}
         minRows={minRows}

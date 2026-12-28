@@ -132,7 +132,10 @@ class Flow extends Base {
   }
 
   static async afterFind(args) {
-    await this.populateStatusProperty(args.result);
+    // The result is a list, a single flow, or nothing, depending on the query.
+    const flows = [args.result].flat().filter((flow) => flow instanceof Flow);
+
+    await this.populateStatusProperty(flows);
   }
 
   async lastInternalId() {
@@ -481,9 +484,7 @@ class Flow extends Base {
           repeat: repeatOptions,
         });
       } else {
-        const repeatableJobs = await flowQueue.getRepeatableJobs();
-        const job = repeatableJobs.find((job) => job.id === this.id);
-        await flowQueue.removeRepeatableByKey(job.key);
+        await flowQueue.removeJobScheduler(this.id);
       }
     }
 

@@ -77,7 +77,13 @@ export default function RoleList() {
                 </TableCell>
 
                 <TableCell>
-                  <Stack direction="row" gap={1} justifyContent="right">
+                  <Stack
+                    direction="row"
+                    sx={{
+                      gap: 1,
+                      justifyContent: 'right',
+                    }}
+                  >
                     <IconButton
                       size="small"
                       component={Link}

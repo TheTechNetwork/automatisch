@@ -8,7 +8,7 @@ const verifyCredentials = async ($) => {
       screenName: `${$.auth.data.email} @ ${$.auth.data.databaseName} - ${$.auth.data.host}`,
     });
   } catch (error) {
-    throw new Error('Failed while authorizing!');
+    throw new Error('Failed while authorizing!', { cause: error });
   }
 };
 

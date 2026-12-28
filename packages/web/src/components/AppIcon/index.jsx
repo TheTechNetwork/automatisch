@@ -19,10 +19,12 @@ function AppIcon(props) {
         height: 50,
         ...sx,
       }}
-      imgProps={{ style: inlineImgStyle }}
       src={url}
       alt={name}
       {...restProps}
+      slotProps={{
+        img: { style: inlineImgStyle },
+      }}
     >
       {initialLetter}
     </Avatar>

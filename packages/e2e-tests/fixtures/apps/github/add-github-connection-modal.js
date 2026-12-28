@@ -21,10 +21,10 @@ export class AddGithubConnectionModal extends BasePage {
   }
 
   async inputForm () {
-    await connectionModal.clientIdInput.fill(
+    await this.clientIdInput.fill(
       process.env.GITHUB_CLIENT_ID
     );
-    await connectionModal.clientIdSecretInput.fill(
+    await this.clientIdSecretInput.fill(
       process.env.GITHUB_CLIENT_SECRET
     );
   }

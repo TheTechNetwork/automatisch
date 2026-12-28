@@ -6,7 +6,7 @@ import FormHelperText from '@mui/material/FormHelperText';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import ClearIcon from '@mui/icons-material/Clear';
 import { ActionButtonsWrapper } from './style';
-import { ClickAwayListener } from '@mui/base/ClickAwayListener';
+import ClickAwayListener from '@mui/material/ClickAwayListener';
 import InputLabel from '@mui/material/InputLabel';
 import { createEditor } from 'slate';
 import { Editable, ReactEditor } from 'slate-react';
@@ -222,7 +222,7 @@ function ControlledCustomAutocomplete(props) {
               }}
             />
 
-            <ActionButtonsWrapper direction="row" mr={1.5}>
+            <ActionButtonsWrapper direction="row" sx={{ mr: 1.5 }}>
               {isSingleChoice && serialize(editor.children) !== '' && (
                 <IconButton
                   disabled={disabled}

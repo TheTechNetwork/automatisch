@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import LoadingButton from '@mui/lab/LoadingButton';
+import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -162,7 +162,7 @@ function RoleMappings({ provider, providerLoading }) {
                 {formatMessage('roleMappingsForm.successfullySaved')}
               </Alert>
             )}
-            <LoadingButton
+            <Button
               type="submit"
               variant="contained"
               color="primary"
@@ -171,7 +171,7 @@ function RoleMappings({ provider, providerLoading }) {
               disabled={!isDirty}
             >
               {formatMessage('roleMappingsForm.save')}
-            </LoadingButton>
+            </Button>
           </Stack>
         )}
       />

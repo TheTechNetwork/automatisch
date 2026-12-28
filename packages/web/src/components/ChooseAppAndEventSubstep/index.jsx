@@ -191,12 +191,25 @@ function ChooseAppAndEventSubstep(props) {
             value={getOption(appOptions, step.appKey) || null}
             onChange={onAppChange}
             data-test="choose-app-autocomplete"
-            componentsProps={{ popper: { className: 'nowheel' } }}
+            slotProps={{ popper: { className: 'nowheel' } }}
           />
 
           {step.appKey && (
-            <Box display="flex" width="100%" pt={2} flexDirection="column">
-              <Typography variant="subtitle2" pb={2} gutterBottom>
+            <Box
+              sx={{
+                display: 'flex',
+                width: '100%',
+                pt: 2,
+                flexDirection: 'column',
+              }}
+            >
+              <Typography
+                variant="subtitle2"
+                gutterBottom
+                sx={{
+                  pb: 2,
+                }}
+              >
                 {isTrigger && formatMessage('flowEditor.triggerEvent')}
                 {!isTrigger && formatMessage('flowEditor.actionEvent')}
               </Typography>
@@ -214,21 +227,25 @@ function ChooseAppAndEventSubstep(props) {
                     {...params}
                     label={formatMessage('flowEditor.chooseEvent')}
                     required
-                    InputProps={{
-                      ...params.InputProps,
-                      endAdornment: (
-                        <React.Fragment>
-                          {isWebhook && (
-                            <Chip
-                              label={formatMessage(
-                                'flowEditor.instantTriggerType',
-                              )}
-                            />
-                          )}
+                    slotProps={{
+                      ...params.slotProps,
 
-                          {params.InputProps.endAdornment}
-                        </React.Fragment>
-                      ),
+                      input: {
+                        ...params.slotProps.input,
+                        endAdornment: (
+                          <React.Fragment>
+                            {isWebhook && (
+                              <Chip
+                                label={formatMessage(
+                                  'flowEditor.instantTriggerType',
+                                )}
+                              />
+                            )}
+
+                            {params.slotProps.input.endAdornment}
+                          </React.Fragment>
+                        ),
+                      },
                     }}
                   />
                 )}
@@ -255,7 +272,7 @@ function ChooseAppAndEventSubstep(props) {
                 value={getOption(actionOrTriggerOptions, step.key) || null}
                 onChange={onEventChange}
                 data-test="choose-event-autocomplete"
-                componentsProps={{ popper: { className: 'nowheel' } }}
+                slotProps={{ popper: { className: 'nowheel' } }}
               />
             </Box>
           )}

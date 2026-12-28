@@ -7,9 +7,12 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 if (process.env.APP_ENV === 'test') {
-  dotenv.config({ path: path.resolve(__dirname, '../../.env.test') });
+  dotenv.config({
+    path: path.resolve(__dirname, '../../.env.test'),
+    quiet: true,
+  });
 } else {
-  dotenv.config();
+  dotenv.config({ quiet: true });
 }
 
 const host = process.env.HOST || 'localhost';

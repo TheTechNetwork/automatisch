@@ -3,7 +3,7 @@ import { Link as RouterLink } from 'react-router-dom';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 import Alert from '@mui/material/Alert';
-import LoadingButton from '@mui/lab/LoadingButton';
+import Button from '@mui/material/Button';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useQueryClient } from '@tanstack/react-query';
@@ -184,7 +184,7 @@ function InstallationForm() {
                 })}
               </Alert>
             )}
-            <LoadingButton
+            <Button
               type="submit"
               variant="contained"
               color="primary"
@@ -195,7 +195,7 @@ function InstallationForm() {
               data-test="installation-button"
             >
               {formatMessage('installationForm.submit')}
-            </LoadingButton>
+            </Button>
           </>
         )}
       />

@@ -50,7 +50,7 @@ test.describe('Admin Applications', () => {
     page,
   }) => {
     await adminApplicationsPage.openApplication('Carbone');
-    await expect(page.url()).toContain('/admin-settings/apps/carbone/settings');
+    await expect(page).toHaveURL('/admin-settings/apps/carbone/settings');
 
     await adminApplicationSettingsPage.allowUseOnlyPredefinedAuthClients();
     await adminApplicationSettingsPage.saveSettings();
@@ -85,7 +85,7 @@ test.describe('Admin Applications', () => {
       .locator(page.getByText('Google Drive'))
       .click();
 
-    await expect(page.url()).toContain(
+    await expect(page).toHaveURL(
       '/admin-settings/apps/google-drive/settings'
     );
     await expect(adminApplicationSettingsPage.pageTitle).toBeVisible();
@@ -144,7 +144,7 @@ test.describe('Admin Applications', () => {
     await insertAppConnection('spotify');
 
     await adminApplicationsPage.openApplication('Spotify');
-    await expect(page.url()).toContain('/admin-settings/apps/spotify/settings');
+    await expect(page).toHaveURL('/admin-settings/apps/spotify/settings');
     await expect(adminApplicationSettingsPage.pageTitle).toBeVisible();
 
     await expect(
@@ -215,7 +215,7 @@ test.describe('Admin Applications', () => {
     await insertAppConnection('reddit');
 
     await adminApplicationsPage.openApplication('Reddit');
-    await expect(page.url()).toContain('/admin-settings/apps/reddit/settings');
+    await expect(page).toHaveURL('/admin-settings/apps/reddit/settings');
     await expect(adminApplicationSettingsPage.pageTitle).toBeVisible();
 
     await expect(
@@ -284,7 +284,7 @@ test.describe('Admin Applications', () => {
     await insertAppConnection('clickup');
 
     await adminApplicationsPage.openApplication('ClickUp');
-    await expect(page.url()).toContain('/admin-settings/apps/clickup/settings');
+    await expect(page).toHaveURL('/admin-settings/apps/clickup/settings');
 
     await expect(adminApplicationSettingsPage.pageTitle).toBeVisible();
     await adminApplicationSettingsPage.disallowConnections();
@@ -348,7 +348,7 @@ test.describe('Admin Applications', () => {
     await insertAppConnection('mailchimp');
 
     await adminApplicationsPage.openApplication('Mailchimp');
-    await expect(page.url()).toContain(
+    await expect(page).toHaveURL(
       '/admin-settings/apps/mailchimp/settings'
     );
     await expect(adminApplicationSettingsPage.pageTitle).toBeVisible();
@@ -417,7 +417,7 @@ test.describe('Admin Applications', () => {
     page,
   }) => {
     await adminApplicationsPage.openApplication('RSS');
-    await expect(page.url()).toContain('/admin-settings/apps/rss/settings');
+    await expect(page).toHaveURL('/admin-settings/apps/rss/settings');
     await expect(adminApplicationSettingsPage.pageTitle).toBeVisible();
 
     await expect(

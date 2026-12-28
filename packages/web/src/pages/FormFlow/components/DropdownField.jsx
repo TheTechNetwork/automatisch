@@ -1,10 +1,11 @@
-import FormControl from '@mui/joy/FormControl';
-import FormLabel from '@mui/joy/FormLabel';
-import Select from '@mui/joy/Select';
-import Option from '@mui/joy/Option';
+import Box from '@mui/material/Box';
+import FormControl from '@mui/material/FormControl';
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 import PropTypes from 'prop-types';
 
 import useFormatMessage from 'hooks/useFormatMessage';
+import { FormLabel, Input } from '../style';
 
 function DropdownField({
   name,
@@ -17,19 +18,27 @@ function DropdownField({
   const formatMessage = useFormatMessage();
 
   return (
-    <FormControl required={required} disabled={readonly}>
+    <FormControl fullWidth required={required} disabled={readonly}>
       <FormLabel>{label}</FormLabel>
       <Select
         name={name}
         defaultValue={defaultValue}
-        placeholder={formatMessage('formFlow.chooseOption')}
+        displayEmpty
+        input={<Input />}
+        renderValue={(value) =>
+          value || (
+            <Box component="span" sx={{ color: 'text.secondary' }}>
+              {formatMessage('formFlow.chooseOption')}
+            </Box>
+          )
+        }
         required={required}
         disabled={readonly}
       >
         {options.map((option, index) => (
-          <Option key={index} value={option.value}>
+          <MenuItem key={index} value={option.value}>
             {option.value}
-          </Option>
+          </MenuItem>
         ))}
       </Select>
     </FormControl>

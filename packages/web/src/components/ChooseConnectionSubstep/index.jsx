@@ -241,11 +241,7 @@ function ChooseConnectionSubstep(props) {
         title={name}
         valid={isTestConnectionPending ? null : stepConnection?.verified}
       />
-      <Collapse
-        in={expanded}
-        timeout={0}
-        unmountOnExit
-      >
+      <Collapse in={expanded} timeout={0} unmountOnExit>
         <ListItem
           sx={{
             pt: 2,
@@ -275,7 +271,7 @@ function ChooseConnectionSubstep(props) {
             onChange={handleChange}
             loading={isAppConnectionsLoading}
             data-test="choose-connection-autocomplete"
-            componentsProps={{ popper: { className: 'nowheel' } }}
+            slotProps={{ popper: { className: 'nowheel' } }}
           />
 
           <Button

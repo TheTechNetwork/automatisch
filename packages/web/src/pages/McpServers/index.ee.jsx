@@ -38,28 +38,40 @@ export default function Forms() {
   return (
     <Box sx={{ py: 3 }}>
       <Container>
-        <Grid container sx={{ mb: [0, 3] }} columnSpacing={1.5} rowSpacing={3}>
+        <Grid
+          container
+          size={12}
+          sx={{ mb: [0, 3] }}
+          columnSpacing={1.5}
+          rowSpacing={3}
+        >
           <Grid
             container
-            item
-            xs
-            sm
-            alignItems="center"
-            order={{ xs: 0, height: 80 }}
+            size={{
+              xs: 'grow',
+              sm: 'grow',
+            }}
+            sx={{
+              alignItems: 'center',
+              height: 56,
+            }}
           >
             <PageTitle>{formatMessage('mcpServersPage.title')}</PageTitle>
           </Grid>
 
           <Grid
             container
-            item
-            display="flex"
             direction="row"
-            xs="auto"
-            sm="auto"
-            gap={1}
-            alignItems="center"
-            order={{ xs: 1 }}
+            size={{
+              xs: 'auto',
+              sm: 'auto',
+            }}
+            sx={{
+              display: 'flex',
+              gap: 1,
+              alignItems: 'center',
+              order: { xs: 1 },
+            }}
           >
             <Button
               type="submit"

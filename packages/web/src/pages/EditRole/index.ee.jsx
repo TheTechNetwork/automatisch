@@ -1,4 +1,4 @@
-import LoadingButton from '@mui/lab/LoadingButton';
+import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
 import Stack from '@mui/material/Stack';
 import useEnqueueSnackbar from 'hooks/useEnqueueSnackbar';
@@ -121,14 +121,27 @@ export default function EditRole() {
 
   return (
     <Container sx={{ py: 3, display: 'flex', justifyContent: 'center' }}>
-      <Grid container item xs={12} sm={10} md={9}>
-        <Grid item xs={12} sx={{ mb: [2, 5] }}>
+      <Grid
+        container
+        size={{
+          xs: 12,
+          sm: 10,
+          md: 9,
+        }}
+      >
+        <Grid sx={{ mb: [2, 5] }} size={12}>
           <PageTitle data-test="edit-role-title">
             {formatMessage('editRolePage.title')}
           </PageTitle>
         </Grid>
 
-        <Grid item xs={12} justifyContent="flex-end" sx={{ pt: 5 }}>
+        <Grid
+          size={12}
+          sx={{
+            justifyContent: 'flex-end',
+            pt: 5,
+          }}
+        >
           <Form
             noValidate
             defaultValues={defaultValues}
@@ -136,7 +149,12 @@ export default function EditRole() {
             resolver={yupResolver(getValidationSchema(formatMessage))}
             automaticValidation={false}
             render={({ formState: { errors } }) => (
-              <Stack direction="column" gap={2}>
+              <Stack
+                direction="column"
+                sx={{
+                  gap: 2,
+                }}
+              >
                 <TextField
                   disabled={
                     role?.isAdmin || isRoleLoading || isPermissionCatalogLoading
@@ -181,7 +199,7 @@ export default function EditRole() {
                     {errors?.root?.general?.message}
                   </Alert>
                 )}
-                <LoadingButton
+                <Button
                   type="submit"
                   variant="contained"
                   color="primary"
@@ -191,7 +209,7 @@ export default function EditRole() {
                   data-test="update-button"
                 >
                   {formatMessage('editRole.submit')}
-                </LoadingButton>
+                </Button>
               </Stack>
             )}
           />

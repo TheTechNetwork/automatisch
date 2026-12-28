@@ -69,15 +69,17 @@ function FlowRow(props) {
           }}
         >
           <CardContent>
-            <Apps direction="row" gap={1} sx={{ gridArea: 'apps' }}>
+            <Apps direction="row" sx={{ gridArea: 'apps', gap: 1 }}>
               <FlowAppIcons steps={flow.steps} />
             </Apps>
 
             <Title
-              justifyContent="center"
-              alignItems="flex-start"
               spacing={1}
-              sx={{ gridArea: 'title' }}
+              sx={{
+                gridArea: 'title',
+                justifyContent: 'center',
+                alignItems: 'flex-start',
+              }}
             >
               <Typography variant="h6" noWrap>
                 {flow?.name}

@@ -23,27 +23,39 @@ export default function Invoices() {
       <Card sx={{ mb: 3, p: 2 }}>
         <CardContent sx={{ display: 'flex', flexDirection: 'column' }}>
           <Box sx={{ mb: 2, display: 'flex', justifyContent: 'space-between' }}>
-            <Typography variant="h6" fontWeight="bold">
+            <Typography
+              variant="h6"
+              sx={{
+                fontWeight: 'bold',
+              }}
+            >
               {formatMessage('invoices.invoices')}
             </Typography>
           </Box>
 
           <Divider sx={{ mb: 2 }} />
 
-          <Grid container item xs={12} spacing={1} alignItems="stretch">
-            <Grid item xs={5}>
+          <Grid
+            container
+            spacing={1}
+            size={12}
+            sx={{
+              alignItems: 'stretch',
+            }}
+          >
+            <Grid size={5}>
               <Typography variant="subtitle1" sx={{ color: 'text.secondary' }}>
                 {formatMessage('invoices.date')}
               </Typography>
             </Grid>
 
-            <Grid item xs={5}>
+            <Grid size={5}>
               <Typography variant="subtitle1" sx={{ color: 'text.secondary' }}>
                 {formatMessage('invoices.amount')}
               </Typography>
             </Grid>
 
-            <Grid item xs={2}>
+            <Grid size={2}>
               <Typography variant="subtitle1" sx={{ color: 'text.secondary' }}>
                 {formatMessage('invoices.invoice')}
               </Typography>
@@ -58,17 +70,20 @@ export default function Invoices() {
 
               <Grid
                 container
-                item
-                xs={12}
                 spacing={1}
-                alignItems="stretch"
-                sx={{ mt: 1 }}
+                size={12}
+                sx={{
+                  alignItems: 'stretch',
+                  mt: 1,
+                }}
               >
-                <Grid item xs={5}>
+                <Grid size={5}>
                   <Typography
                     variant="subtitle2"
-                    fontWeight="500"
-                    sx={{ color: 'text.secondary' }}
+                    sx={{
+                      fontWeight: '500',
+                      color: 'text.secondary',
+                    }}
                   >
                     {DateTime.fromISO(invoice.payout_date).toFormat(
                       'LLL dd, yyyy',
@@ -76,11 +91,11 @@ export default function Invoices() {
                   </Typography>
                 </Grid>
 
-                <Grid item xs={5}>
+                <Grid size={5}>
                   <Typography variant="subtitle2">€{invoice.amount}</Typography>
                 </Grid>
 
-                <Grid item xs={2}>
+                <Grid size={2}>
                   <Typography variant="subtitle2">
                     <Link target="_blank" href={invoice.receipt_url}>
                       {formatMessage('invoices.link')}

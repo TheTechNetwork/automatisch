@@ -69,7 +69,9 @@ function ExecutionHeader(props) {
     <Stack direction="column">
       <Stack
         direction={{ xs: 'column', sm: 'row' }}
-        justifyContent="space-between"
+        sx={{
+          justifyContent: 'space-between',
+        }}
       >
         <ExecutionDate createdAt={execution.createdAt} />
         <ExecutionId id={execution.id} />

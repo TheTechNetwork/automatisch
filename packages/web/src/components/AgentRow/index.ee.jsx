@@ -46,17 +46,23 @@ function AgentRow(props) {
       >
         <CardContent>
           <Title
-            justifyContent="center"
-            alignItems="flex-start"
             spacing={1}
-            sx={{ gridArea: 'title' }}
+            sx={{
+              gridArea: 'title',
+              justifyContent: 'center',
+              alignItems: 'flex-start',
+            }}
           >
             <Typography variant="h6" noWrap>
               {agent?.name || formatMessage('agent.untitled')}
             </Typography>
 
             {agent?.description && (
-              <Typography variant="body2" color="text.secondary" noWrap>
+              <Typography
+                variant="body2"
+                noWrap
+                sx={{ color: 'text.secondary' }}
+              >
                 {agent.description}
               </Typography>
             )}

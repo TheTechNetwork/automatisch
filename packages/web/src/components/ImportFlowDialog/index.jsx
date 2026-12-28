@@ -84,7 +84,14 @@ function ImportFlowDialog(props) {
         <DialogContentText>
           {formatMessage('importFlowDialog.description')}
         </DialogContentText>
-        <Stack direction="row" alignItems="center" spacing={2} mt={4}>
+        <Stack
+          direction="row"
+          spacing={2}
+          sx={{
+            alignItems: 'center',
+            mt: 4,
+          }}
+        >
           <FileUploadInput
             onChange={handleFileSelection}
             data-test="import-flow-dialog-button"
@@ -94,7 +101,12 @@ function ImportFlowDialog(props) {
           </FileUploadInput>
 
           {selectedFile && (
-            <Box data-test="file-name-wrapper" overflow="hidden">
+            <Box
+              data-test="file-name-wrapper"
+              sx={{
+                overflow: 'hidden',
+              }}
+            >
               <Typography>
                 {formatMessage('importFlowDialog.selectedFileInformation')}
               </Typography>

@@ -104,13 +104,23 @@ export default function AgentExecutionDetail() {
         </Typography>
 
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 3 }}>
-          <Typography variant="body1" color="text.secondary">
+          <Typography
+            variant="body1"
+            sx={{
+              color: 'text.secondary',
+            }}
+          >
             {formatMessage('agentExecution.createdAt', {
               datetime: createdAt.toLocaleString(DateTime.DATETIME_FULL),
             })}
           </Typography>
           {finishedAt && (
-            <Typography variant="body1" color="text.secondary">
+            <Typography
+              variant="body1"
+              sx={{
+                color: 'text.secondary',
+              }}
+            >
               •{' '}
               {formatMessage('agentExecution.finishedAt', {
                 datetime: finishedAt.toLocaleString(DateTime.DATETIME_FULL),
@@ -120,8 +130,8 @@ export default function AgentExecutionDetail() {
         </Box>
       </Box>
 
-      <Grid container spacing={3}>
-        <Grid item xs={12}>
+      <Grid container size={12} spacing={3}>
+        <Grid size={12}>
           <ExecutionDetailCard title={formatMessage('agentExecution.prompt')}>
             <Typography
               variant="body1"
@@ -142,7 +152,7 @@ export default function AgentExecutionDetail() {
         </Grid>
 
         {execution.output && (
-          <Grid item xs={12}>
+          <Grid size={12}>
             <ExecutionDetailCard title={formatMessage('agentExecution.output')}>
               <Typography
                 variant="body1"
@@ -163,14 +173,21 @@ export default function AgentExecutionDetail() {
           </Grid>
         )}
 
-        <Grid item xs={12} md={6}>
+        <Grid
+          size={{
+            xs: 12,
+            md: 6,
+          }}
+        >
           <ExecutionDetailCard title="Execution Details">
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               <Box>
                 <Typography
                   variant="subtitle2"
-                  sx={{ fontWeight: 700 }}
-                  color="text.secondary"
+                  sx={{
+                    color: 'text.secondary',
+                    fontWeight: 700,
+                  }}
                 >
                   Execution ID
                 </Typography>
@@ -182,8 +199,10 @@ export default function AgentExecutionDetail() {
               <Box>
                 <Typography
                   variant="subtitle2"
-                  sx={{ fontWeight: 700 }}
-                  color="text.secondary"
+                  sx={{
+                    color: 'text.secondary',
+                    fontWeight: 700,
+                  }}
                 >
                   Agent ID
                 </Typography>

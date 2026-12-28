@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { ClickAwayListener } from '@mui/base/ClickAwayListener';
+import ClickAwayListener from '@mui/material/ClickAwayListener';
 import FormHelperText from '@mui/material/FormHelperText';
 import InputLabel from '@mui/material/InputLabel';
 import * as React from 'react';
@@ -114,7 +114,7 @@ const PowerInput = (props) => {
 
                 <Editable
                   readOnly={disabled}
-                  style={{ width: '100%' }}
+                  style={{ width: '100%', outline: 'none' }}
                   renderElement={renderElement}
                   onKeyDown={disappearSuggestionsOnShift}
                   onFocus={() => {

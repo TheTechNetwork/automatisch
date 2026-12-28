@@ -1,5 +1,5 @@
 import {
-  PureAbility,
+  createMongoAbility,
   fieldPatternMatcher,
   mongoQueryMatcher,
 } from '@casl/ability';
@@ -16,12 +16,12 @@ export default function userAbility(user) {
   };
 
   if (!role || !permissions) {
-    return new PureAbility([], options);
+    return createMongoAbility([], options);
   }
 
   if (role.isAdmin) {
-    return new PureAbility([{ subject: 'all', action: 'manage' }], options);
+    return createMongoAbility([{ subject: 'all', action: 'manage' }], options);
   }
 
-  return new PureAbility(permissions, options);
+  return createMongoAbility(permissions, options);
 }

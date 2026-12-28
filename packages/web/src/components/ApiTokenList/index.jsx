@@ -78,7 +78,13 @@ export default function ApiTokenList({ loading, apiTokens }) {
                   </TableCell>
 
                   <TableCell>
-                    <Stack direction="row" gap={1} justifyContent="right">
+                    <Stack
+                      direction="row"
+                      sx={{
+                        gap: 1,
+                        justifyContent: 'right',
+                      }}
+                    >
                       <DeleteApiTokenButton
                         data-test="api-token-delete"
                         apiTokenId={apiToken.id}

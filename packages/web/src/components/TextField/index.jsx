@@ -67,14 +67,17 @@ function TextField(props) {
             inputRef.current = element;
             ref(element);
           }}
-          InputProps={{
-            readOnly,
-            endAdornment: clickToCopy ? createCopyAdornment(inputRef) : null,
-          }}
-          inputProps={{
-            'data-test': dataTest,
-          }}
           {...(showError && { helperText: error?.message, error: !!error })}
+          slotProps={{
+            input: {
+              readOnly,
+              endAdornment: clickToCopy ? createCopyAdornment(inputRef) : null,
+            },
+
+            htmlInput: {
+              'data-test': dataTest,
+            },
+          }}
         />
       )}
     />

@@ -25,7 +25,13 @@ const ListLoader = ({ rowsNumber, columnsNumber, 'data-test': dataTest }) => {
           ))}
 
           <TableCell>
-            <Stack direction="row" gap={1} justifyContent="right">
+            <Stack
+              direction="row"
+              sx={{
+                gap: 1,
+                justifyContent: 'right',
+              }}
+            >
               <IconButton size="small">
                 <EditIcon />
               </IconButton>

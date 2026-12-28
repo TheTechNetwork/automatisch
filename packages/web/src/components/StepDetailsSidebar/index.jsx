@@ -254,14 +254,28 @@ function StepDetailsSidebar({ open }) {
       }}
     >
       <Box
-        p={isMobile ? 1.5 : 2}
-        sx={{ borderBottom: (theme) => `1px solid ${theme.palette.divider}` }}
-        display="flex"
-        flexDirection="column"
-        gap={1}
+        sx={{
+          p: isMobile ? 1.5 : 2,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 1,
+          borderBottom: (theme) => `1px solid ${theme.palette.divider}`,
+        }}
       >
-        <Box display="flex" alignItems="center" justifyContent="space-between">
-          <Box display="flex" alignItems="center" gap={1.5}>
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}
+        >
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 1.5,
+            }}
+          >
             <AppIcon
               url={app?.iconUrl}
               name={app?.name}
@@ -282,7 +296,13 @@ function StepDetailsSidebar({ open }) {
             <CloseIcon />
           </IconButton>
         </Box>
-        <Box display="flex" alignItems="center" gap={1}>
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1,
+          }}
+        >
           <Chip
             label={
               isTrigger

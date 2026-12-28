@@ -188,6 +188,8 @@ test.describe('Folders', () => {
     flowEditorPage,
   }) => {
     const createFolderDialog = new CreateFolderDialog(page);
+    const folderMoveToDialog = new MoveFolderDialog(page);
+    const deleteFolderDialog = new DeleteFolderDialog(page);
     // add flow
     await flowsPage.createFlowButton.click();
     await flowEditorPage.flowName.click();

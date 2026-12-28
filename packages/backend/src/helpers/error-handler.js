@@ -1,12 +1,11 @@
 import logger from '@/helpers/logger.js';
-import objection from 'objection';
-const {
+import {
   NotFoundError,
   DataError,
   ForeignKeyViolationError,
   ValidationError,
   UniqueViolationError,
-} = objection;
+} from 'objection';
 import NotAuthorizedError from '@/errors/not-authorized.js';
 import QuotaExceededError from '@/errors/quote-exceeded.js';
 import HttpError from '@/errors/http.js';

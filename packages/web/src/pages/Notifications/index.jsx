@@ -37,7 +37,11 @@ export default function Updates() {
           {formatMessage('notifications.title')}
         </PageTitle>
 
-        <Stack gap={2}>
+        <Stack
+          sx={{
+            gap: 2,
+          }}
+        >
           {notifications.map((notification) => (
             <NotificationCard
               key={notification.name}

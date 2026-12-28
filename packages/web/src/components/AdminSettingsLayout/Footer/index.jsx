@@ -11,16 +11,30 @@ const AdminSettingsLayoutFooter = () => {
 
   return (
     typeof version?.version === 'string' && (
-      <Box mt="auto" position="sticky" bottom={0} zIndex={99}>
-        <Box bgcolor="common.white" mt={4}>
+      <Box
+        sx={{
+          mt: 'auto',
+          position: 'sticky',
+          bottom: 0,
+          zIndex: 99,
+        }}
+      >
+        <Box
+          sx={{
+            bgcolor: 'common.white',
+            mt: 4,
+          }}
+        >
           <Divider />
           <Typography
             variant="caption"
             component="div"
-            color="text.secondary"
-            px={3}
-            py={2}
             align="right"
+            sx={{
+              color: 'text.secondary',
+              px: 3,
+              py: 2,
+            }}
           >
             {formatMessage('adminSettingsFooter.version', {
               version: version.version,

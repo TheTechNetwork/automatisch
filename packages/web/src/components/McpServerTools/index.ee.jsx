@@ -69,12 +69,20 @@ function McpToolCard({ tool, mcpServerId }) {
     <Card sx={{ mb: 2 }}>
       <CardContent>
         <Box
-          display="flex"
-          justifyContent="space-between"
-          alignItems="flex-start"
-          mb={2}
+          sx={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
+            mb: 2,
+          }}
         >
-          <Box display="flex" alignItems="center" gap={2}>
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 2,
+            }}
+          >
             {tool.type === 'app' ? (
               <AppIcon
                 url={appData?.iconUrl}
@@ -100,7 +108,13 @@ function McpToolCard({ tool, mcpServerId }) {
                 : flowData?.name || 'Flow Tool'}
             </Typography>
           </Box>
-          <Box display="flex" alignItems="center" gap={1}>
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 1,
+            }}
+          >
             <Chip
               label={tool.type}
               size="small"
@@ -118,7 +132,12 @@ function McpToolCard({ tool, mcpServerId }) {
         </Box>
 
         {tool.type === 'app' && tool.action && (
-          <Typography variant="body2" color="text.secondary">
+          <Typography
+            variant="body2"
+            sx={{
+              color: 'text.secondary',
+            }}
+          >
             {actionDisplayName}
           </Typography>
         )}
@@ -162,7 +181,13 @@ export default function McpServerTools({ mcpServerId }) {
 
   if (isLoading) {
     return (
-      <Box display="flex" justifyContent="center" p={3}>
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'center',
+          p: 3,
+        }}
+      >
         <CircularProgress />
       </Box>
     );

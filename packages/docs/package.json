@@ -10,9 +10,9 @@
     "serve": "vitepress serve pages"
   },
   "devDependencies": {
-    "sitemap": "^7.1.1",
-    "vitepress": "^1.0.0-alpha.21",
-    "vue": "^3.2.37"
+    "sitemap": "^10.0.0",
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.48"
   },
   "contributors": [
     {

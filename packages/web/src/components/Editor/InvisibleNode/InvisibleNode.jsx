@@ -5,11 +5,13 @@ import { Box } from '@mui/material';
 function InvisibleNode() {
   return (
     <Box
-      maxWidth={300}
-      height={80}
-      width="100vw"
       className="nodrag"
-      sx={{ visibility: 'hidden' }}
+      sx={{
+        maxWidth: 300,
+        height: 80,
+        width: '100vw',
+        visibility: 'hidden',
+      }}
     >
       <Handle type="target" position={Position.Top} isConnectable={false} />
       Invisible node

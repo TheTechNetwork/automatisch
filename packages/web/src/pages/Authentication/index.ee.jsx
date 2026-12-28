@@ -20,11 +20,18 @@ function AuthenticationPage() {
 
   return (
     <Container sx={{ py: 3, display: 'flex', justifyContent: 'center' }}>
-      <Grid container item xs={12} sm={10} md={9}>
-        <Grid container item xs={12} sx={{ mb: [2, 5] }}>
+      <Grid
+        container
+        size={{
+          xs: 12,
+          sm: 10,
+          md: 9,
+        }}
+      >
+        <Grid container sx={{ mb: [2, 5] }} size={12}>
           <PageTitle>{formatMessage('authenticationPage.title')}</PageTitle>
         </Grid>
-        <Grid item xs={12} sx={{ pt: 5, pb: 5 }}>
+        <Grid sx={{ pt: 5, pb: 5 }} size={12}>
           <Stack spacing={5}>
             <SamlConfiguration
               provider={provider}

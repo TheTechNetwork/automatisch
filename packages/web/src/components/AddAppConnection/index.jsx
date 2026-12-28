@@ -6,7 +6,7 @@ import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
-import LoadingButton from '@mui/lab/LoadingButton';
+import Button from '@mui/material/Button';
 import isEmpty from 'lodash/isEmpty';
 import PropTypes from 'prop-types';
 
@@ -213,7 +213,7 @@ function AddAppConnection(props) {
               <InputCreator key={field.key} schema={field} />
             ))}
 
-            <LoadingButton
+            <Button
               type="submit"
               variant="contained"
               color="primary"
@@ -223,7 +223,7 @@ function AddAppConnection(props) {
               data-test="create-connection-button"
             >
               {formatMessage('addAppConnection.submit')}
-            </LoadingButton>
+            </Button>
           </Form>
         </DialogContentText>
       </DialogContent>

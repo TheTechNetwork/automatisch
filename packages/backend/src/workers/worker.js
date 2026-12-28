@@ -11,15 +11,19 @@ export const generateWorker = (workerName, job) => {
     logger.info(`JOB ID: ${job.id} - has been successfully completed!`);
   });
 
+  worker.on('error', (error) => {
+    logger.error(`Error happened in ${workerName} worker!`, error);
+  });
+
   worker.on('failed', (job, err) => {
     logger.error(`
-      JOB ID: ${job.id} - has failed to be completed! ${err.message}
+      JOB ID: ${job?.id} - has failed to be completed! ${err.message}
       \n ${err.stack}
     `);
 
     Sentry.captureException(err, {
       extra: {
-        jobId: job.id,
+        jobId: job?.id,
       },
     });
   });

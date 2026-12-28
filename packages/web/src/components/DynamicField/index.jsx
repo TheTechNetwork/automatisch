@@ -95,7 +95,13 @@ function DynamicField(props) {
       <Stack spacing={2}>
         {fieldsValue?.map?.((field, index) => (
           <React.Fragment key={`fieldGroup-${field.__id}`}>
-            <Stack direction="row" spacing={2} alignItems="flex-start">
+            <Stack
+              direction="row"
+              spacing={2}
+              sx={{
+                alignItems: 'flex-start',
+              }}
+            >
               <Stack
                 direction="column"
                 spacing={2}
@@ -131,7 +137,13 @@ function DynamicField(props) {
           </React.Fragment>
         ))}
       </Stack>
-      <Stack direction="row" spacing={2} alignItems="center">
+      <Stack
+        direction="row"
+        spacing={2}
+        sx={{
+          alignItems: 'center',
+        }}
+      >
         <Stack spacing={{ xs: 2 }} sx={{ display: 'flex', flex: 1 }} />
 
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>

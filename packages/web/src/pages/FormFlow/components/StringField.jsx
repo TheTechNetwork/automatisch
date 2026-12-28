@@ -1,9 +1,8 @@
-import FormControl from '@mui/joy/FormControl';
-import FormLabel from '@mui/joy/FormLabel';
-import Input from '@mui/joy/Input';
+import FormControl from '@mui/material/FormControl';
 import PropTypes from 'prop-types';
 
 import useFormatMessage from 'hooks/useFormatMessage';
+import { FormLabel, Input } from '../style';
 
 const getInputType = (validationFormat) => {
   const typeMap = {
@@ -56,7 +55,7 @@ function StringField({
   };
 
   return (
-    <FormControl required={required} disabled={readonly}>
+    <FormControl fullWidth required={required} disabled={readonly}>
       <FormLabel>{label}</FormLabel>
       <Input
         name={name}

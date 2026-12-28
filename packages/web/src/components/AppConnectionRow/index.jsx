@@ -99,7 +99,13 @@ function AppConnectionRow(props) {
       <Card sx={{ my: 2 }} data-test="app-connection-row">
         <CardActionArea onClick={onContextMenuClick}>
           <CardContent>
-            <Stack justifyContent="center" alignItems="flex-start" spacing={1}>
+            <Stack
+              spacing={1}
+              sx={{
+                justifyContent: 'center',
+                alignItems: 'flex-start',
+              }}
+            >
               <Typography variant="h6" sx={{ textAlign: 'left' }}>
                 {formattedData?.screenName}
               </Typography>
@@ -112,7 +118,13 @@ function AppConnectionRow(props) {
             </Stack>
 
             <Box>
-              <Stack direction="row" alignItems="center" spacing={1}>
+              <Stack
+                direction="row"
+                spacing={1}
+                sx={{
+                  alignItems: 'center',
+                }}
+              >
                 {verificationVisible && isTestConnectionPending && (
                   <>
                     <CircularProgress size={16} />

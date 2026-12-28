@@ -7,7 +7,6 @@ import {
   ErrorCode,
 } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
-import { zodToJsonSchema } from 'zod-to-json-schema';
 
 import Connection from '@/models/connection.js';
 import App from '@/models/app.js';
@@ -48,15 +47,11 @@ export function generateSchemaOutOfActionArguments(actionArguments) {
         } else if (type === 'dropdown' && options?.length) {
           const values = options.map((opt) => opt.value);
 
-          // Check if all values are numbers
-          const allNumbers = values.every((v) => typeof v === 'number');
-
-          if (allNumbers) {
-            // For numeric enums, use z.union with z.literal for each value
-            rule = z.union(values.map((v) => z.literal(v)));
-          } else {
-            // For string enums, use z.enum
+          if (values.every((value) => typeof value === 'string')) {
             rule = z.enum(values);
+          } else {
+            // Numbers and booleans keep their type in the JSON schema
+            rule = z.literal(values);
           }
 
           if (!required) {
@@ -85,6 +80,10 @@ export function generateSchemaOutOfActionArguments(actionArguments) {
   );
 
   return z.object(schema);
+}
+
+export function toToolInputSchema(schema) {
+  return z.toJSONSchema(schema, { target: 'draft-7' });
 }
 
 async function getToolsListFromDatabase(serverId) {
@@ -116,7 +115,7 @@ async function getToolsListFromDatabase(serverId) {
         tools.push({
           name: toolName,
           description: appAction.description,
-          inputSchema: zodToJsonSchema(toolSchema),
+          inputSchema: toToolInputSchema(toolSchema),
         });
       }
     } else if (tool.type === 'flow') {

@@ -1,6 +1,5 @@
 import createError from 'http-errors';
 import express from 'express';
-import 'express-async-errors';
 import cors from 'cors';
 
 import appConfig from './config/app.js';
@@ -23,16 +22,18 @@ createBullBoardHandler(serverAdapter);
 
 const app = express();
 
-Sentry.init(app);
+Sentry.init();
 
-Sentry.attachRequestHandler(app);
-Sentry.attachTracingHandler(app);
+// Express 5 parses only flat query strings by default. Flows rely on nested ones.
+app.set('query parser', 'extended');
 
 injectBullBoardHandler(app, serverAdapter);
 
 assetsHandler(app);
 
 app.use(morgan);
+
+Sentry.attachRequestNames(app);
 
 app.use(
   express.json({
@@ -52,6 +53,12 @@ app.use(
     },
   })
 );
+
+// Express 5 leaves the body undefined when there is nothing to parse.
+app.use((request, _response, next) => {
+  request.body ??= {};
+  next();
+});
 
 app.use(cors(corsOptions));
 

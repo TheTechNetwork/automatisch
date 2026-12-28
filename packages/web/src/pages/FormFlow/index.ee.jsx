@@ -1,16 +1,12 @@
-import Box from '@mui/joy/Box';
-import Alert from '@mui/joy/Alert';
-import Button from '@mui/joy/Button';
-import FormControl from '@mui/joy/FormControl';
-import FormLabel from '@mui/joy/FormLabel';
-import Stack from '@mui/joy/Stack';
-import { CssVarsProvider, extendTheme } from '@mui/joy/styles';
-import CssBaseline from '@mui/material/CssBaseline';
-import Typography from '@mui/joy/Typography';
+import Box from '@mui/material/Box';
+import Alert from '@mui/material/Alert';
+import Button from '@mui/material/Button';
+import FormControl from '@mui/material/FormControl';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 import Container from 'components/Container';
 import * as React from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
-import { useTheme } from '@mui/material/styles';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterLuxon } from '@mui/x-date-pickers/AdapterLuxon';
 import ArrayField from './components/ArrayField';
@@ -21,6 +17,7 @@ import DropdownField from './components/DropdownField';
 import DateField from './components/DateField';
 import TimeField from './components/TimeField';
 import DateTimeField from './components/DateTimeField';
+import { FormLabel } from './style';
 
 import useFlowForm from 'hooks/useFlowForm.ee';
 import useCreateFormSubmission from 'hooks/useCreateFormSubmission.ee';
@@ -29,7 +26,6 @@ import useFormatMessage from 'hooks/useFormatMessage';
 export default function FormFlow() {
   const { flowId } = useParams();
   const [searchParams] = useSearchParams();
-  const materialTheme = useTheme();
   const formatMessage = useFormatMessage();
   const { data: flow, isLoading } = useFlowForm(flowId);
   const {
@@ -68,43 +64,6 @@ export default function FormFlow() {
       .includes('AM');
     return uses24Hour ? 'HH:mm' : 'hh:mm a';
   };
-
-  const joyTheme = React.useMemo(
-    () =>
-      extendTheme({
-        colorSchemes: {
-          light: {
-            palette: {
-              primary: {
-                50: materialTheme.palette.primary.light,
-                100: materialTheme.palette.primary.light,
-                200: materialTheme.palette.primary.light,
-                300: materialTheme.palette.primary.light,
-                400: materialTheme.palette.primary.main,
-                500: materialTheme.palette.primary.main,
-                600: materialTheme.palette.primary.main,
-                700: materialTheme.palette.primary.dark,
-                800: materialTheme.palette.primary.dark,
-                900: materialTheme.palette.primary.dark,
-              },
-              text: {
-                primary: materialTheme.palette.text.primary,
-                secondary: materialTheme.palette.text.secondary,
-              },
-              background: {
-                body: materialTheme.palette.background.default,
-                surface: materialTheme.palette.background.paper,
-              },
-            },
-          },
-        },
-        fontFamily: {
-          body: materialTheme.typography.fontFamily,
-          display: materialTheme.typography.fontFamily,
-        },
-      }),
-    [materialTheme],
-  );
 
   if (isLoading) return formatMessage('formFlow.loading');
 
@@ -168,168 +127,177 @@ export default function FormFlow() {
 
   return (
     <LocalizationProvider dateAdapter={AdapterLuxon} adapterLocale={userLocale}>
-      <CssVarsProvider theme={joyTheme}>
-        <CssBaseline />
+      <Box sx={{ display: 'flex', flex: 1, alignItems: 'center', pb: 5 }}>
+        <Container maxWidth="sm">
+          <Typography
+            gutterBottom
+            component="h1"
+            variant="h3"
+            sx={{ color: 'primary.main', fontSize: { xs: '2.25rem' } }}
+          >
+            {flow.data.displayName}
+          </Typography>
 
-        <Box sx={{ display: 'flex', flex: 1, alignItems: 'center', pb: 5 }}>
-          <Container maxWidth="sm">
-            <Typography gutterBottom color="primary" level="h1">
-              {flow.data.displayName}
+          {flow.data.description && (
+            <Typography
+              variant="body1"
+              sx={{
+                mb: 3,
+                color: 'text.secondary',
+                fontSize: { xs: '1.125rem' },
+              }}
+            >
+              {flow.data.description}
             </Typography>
+          )}
 
-            {flow.data.description && (
-              <Typography
-                level="body-lg"
-                sx={{ mb: 3, color: 'text.secondary' }}
-              >
-                {flow.data.description}
-              </Typography>
+          <Stack
+            component="form"
+            direction="column"
+            onSubmit={handleSubmit}
+            sx={{
+              gap: 2,
+            }}
+          >
+            {formFields?.map(
+              ({
+                name,
+                type,
+                key,
+                options,
+                required,
+                readonly,
+                validationFormat,
+                validationPattern,
+                validationHelperText,
+                fields,
+                minItems,
+                maxItems,
+              }) => (
+                <React.Fragment key={key}>
+                  {type === 'string' && (
+                    <StringField
+                      name={key}
+                      label={name}
+                      defaultValue={searchParamsObject[key] || ''}
+                      required={required}
+                      readonly={readonly}
+                      validationFormat={validationFormat}
+                      validationPattern={validationPattern}
+                      validationHelperText={validationHelperText}
+                      onChange={(e) => {
+                        // Clear custom validity on change
+                        e.target.setCustomValidity('');
+                      }}
+                    />
+                  )}
+
+                  {type === 'multiline' && (
+                    <MultilineField
+                      name={key}
+                      label={name}
+                      defaultValue={searchParamsObject[key] || ''}
+                      required={required}
+                      readonly={readonly}
+                    />
+                  )}
+
+                  {type === 'checkbox' && (
+                    <CheckboxField
+                      name={key}
+                      label={name}
+                      defaultValue={searchParamsObject[key]}
+                      required={required}
+                      readonly={readonly}
+                    />
+                  )}
+
+                  {type === 'dropdown' && (
+                    <DropdownField
+                      name={key}
+                      label={name}
+                      options={options || []}
+                      defaultValue={searchParamsObject[key] || ''}
+                      required={required}
+                      readonly={readonly}
+                    />
+                  )}
+
+                  {type === 'date' && (
+                    <DateField
+                      name={key}
+                      label={name}
+                      format={getDateFormat()}
+                      defaultValue={searchParamsObject[key] || null}
+                      required={required}
+                      readonly={readonly}
+                    />
+                  )}
+
+                  {type === 'time' && (
+                    <TimeField
+                      name={key}
+                      label={name}
+                      format={getTimeFormat()}
+                      defaultValue={searchParamsObject[key] || null}
+                      required={required}
+                      readonly={readonly}
+                    />
+                  )}
+
+                  {type === 'datetime' && (
+                    <DateTimeField
+                      name={key}
+                      label={name}
+                      format={`${getDateFormat()} ${getTimeFormat()}`}
+                      defaultValue={searchParamsObject[key] || null}
+                      required={required}
+                      readonly={readonly}
+                    />
+                  )}
+
+                  {type === 'array' && (
+                    <FormControl fullWidth>
+                      <FormLabel>{name}</FormLabel>
+                      <ArrayField
+                        name={key}
+                        fields={fields}
+                        minItems={minItems}
+                        maxItems={maxItems}
+                        searchParamsObject={searchParamsObject}
+                        dateFormat={getDateFormat()}
+                        timeFormat={getTimeFormat()}
+                      />
+                    </FormControl>
+                  )}
+                </React.Fragment>
+              ),
             )}
 
-            <Stack
-              component="form"
-              direction="column"
-              gap={2}
-              onSubmit={handleSubmit}
-            >
-              {formFields?.map(
-                ({
-                  name,
-                  type,
-                  key,
-                  options,
-                  required,
-                  readonly,
-                  validationFormat,
-                  validationPattern,
-                  validationHelperText,
-                  fields,
-                  minItems,
-                  maxItems,
-                }) => (
-                  <React.Fragment key={key}>
-                    {type === 'string' && (
-                      <StringField
-                        name={key}
-                        label={name}
-                        defaultValue={searchParamsObject[key] || ''}
-                        required={required}
-                        readonly={readonly}
-                        validationFormat={validationFormat}
-                        validationPattern={validationPattern}
-                        validationHelperText={validationHelperText}
-                        onChange={(e) => {
-                          // Clear custom validity on change
-                          e.target.setCustomValidity('');
-                        }}
-                      />
-                    )}
+            <Button variant="contained" size="small" type="submit">
+              {flow.data.submitButtonText ||
+                formatMessage('formFlow.submitButton')}
+            </Button>
 
-                    {type === 'multiline' && (
-                      <MultilineField
-                        name={key}
-                        label={name}
-                        defaultValue={searchParamsObject[key] || ''}
-                        required={required}
-                        readonly={readonly}
-                      />
-                    )}
-
-                    {type === 'checkbox' && (
-                      <CheckboxField
-                        name={key}
-                        label={name}
-                        defaultValue={searchParamsObject[key]}
-                        required={required}
-                        readonly={readonly}
-                      />
-                    )}
-
-                    {type === 'dropdown' && (
-                      <DropdownField
-                        name={key}
-                        label={name}
-                        options={options || []}
-                        defaultValue={searchParamsObject[key] || ''}
-                        required={required}
-                        readonly={readonly}
-                      />
-                    )}
-
-                    {type === 'date' && (
-                      <DateField
-                        name={key}
-                        label={name}
-                        format={getDateFormat()}
-                        defaultValue={searchParamsObject[key] || null}
-                        required={required}
-                        readonly={readonly}
-                      />
-                    )}
-
-                    {type === 'time' && (
-                      <TimeField
-                        name={key}
-                        label={name}
-                        format={getTimeFormat()}
-                        defaultValue={searchParamsObject[key] || null}
-                        required={required}
-                        readonly={readonly}
-                      />
-                    )}
-
-                    {type === 'datetime' && (
-                      <DateTimeField
-                        name={key}
-                        label={name}
-                        format={`${getDateFormat()} ${getTimeFormat()}`}
-                        defaultValue={searchParamsObject[key] || null}
-                        required={required}
-                        readonly={readonly}
-                      />
-                    )}
-
-                    {type === 'array' && (
-                      <FormControl>
-                        <FormLabel>{name}</FormLabel>
-                        <ArrayField
-                          name={key}
-                          fields={fields}
-                          minItems={minItems}
-                          maxItems={maxItems}
-                          searchParamsObject={searchParamsObject}
-                          dateFormat={getDateFormat()}
-                          timeFormat={getTimeFormat()}
-                        />
-                      </FormControl>
-                    )}
-                  </React.Fragment>
-                ),
-              )}
-
-              <Button variant="solid" type="submit">
-                {flow.data.submitButtonText ||
-                  formatMessage('formFlow.submitButton')}
-              </Button>
-
-              {isSuccess && (
-                <Alert
-                  ref={(node) =>
-                    node?.scrollIntoView({
-                      behavior: 'smooth',
-                      block: 'center',
-                    })
-                  }
-                >
-                  {submissionResult?.data ||
-                    flow.data.responseMessage ||
-                    formatMessage('formFlow.successMessage')}
-                </Alert>
-              )}
-            </Stack>
-          </Container>
-        </Box>
-      </CssVarsProvider>
+            {isSuccess && (
+              <Alert
+                icon={false}
+                severity="success"
+                ref={(node) =>
+                  node?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center',
+                  })
+                }
+              >
+                {submissionResult?.data ||
+                  flow.data.responseMessage ||
+                  formatMessage('formFlow.successMessage')}
+              </Alert>
+            )}
+          </Stack>
+        </Container>
+      </Box>
     </LocalizationProvider>
   );
 }

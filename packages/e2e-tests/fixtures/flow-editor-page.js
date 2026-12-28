@@ -50,7 +50,14 @@ export class FlowEditorPage extends AuthenticatedPage {
 
     await expect(this.eventAutocomplete).toBeVisible();
     await this.eventAutocomplete.click();
-    await this.page.getByRole('option', { name: 'Catch raw webhook' }).click();
+    await Promise.all([
+      this.page.waitForResponse(
+        (resp) =>
+          /(apps\/.*\/triggers\/.*\/substeps)/.test(resp.url()) &&
+          resp.status() === 200
+      ),
+      this.page.getByRole('option', { name: 'Catch raw webhook' }).click(),
+    ]);
     await this.continueButton.click();
     await this.page
       .getByTestId('parameters.workSynchronously-autocomplete')
@@ -61,21 +68,29 @@ export class FlowEditorPage extends AuthenticatedPage {
     await this.continueButton.click();
 
     await this.page.waitForLoadState();
-    const webhookUrl = await this.page
-      .locator('input[name="webhookUrl"]')
-      .inputValue();
-    if (workSynchronously) {
-      expect(webhookUrl).toContain('sync');
-    } else {
-      expect(webhookUrl).not.toContain('sync');
-    }
+    const webhookUrlInput = this.page.locator('input[name="webhookUrl"]');
+    await expect(webhookUrlInput).toHaveValue(
+      workSynchronously
+        ? /\/webhooks\/flows\/[\w-]+\/sync$/
+        : /\/webhooks\/flows\/[\w-]+$/
+    );
+    const webhookUrl = await webhookUrlInput.inputValue();
 
     const triggerResponse = await axios.get(webhookUrl);
     await expect(triggerResponse.status).toBe(204);
 
     await expect(this.testOutput).not.toBeVisible();
-    await this.testAndContinueButton.click();
-    await expect(this.testOutput).toBeVisible();
+    // An asynchronous webhook answers before the worker has stored the request.
+    await expect(async () => {
+      if (await this.hasNoOutput.isVisible()) {
+        // Closing and reopening the section allows another test.
+        await this.page.getByText('Test trigger').click();
+        await this.page.getByText('Test trigger').click();
+      }
+      await this.testAndContinueButton.click({ timeout: 1000 });
+      await expect(this.testOutput.or(this.hasNoOutput)).toBeVisible();
+      await expect(this.testOutput).toBeVisible({ timeout: 100 });
+    }).toPass();
     await expect(this.hasNoOutput).not.toBeVisible();
     await this.continueButton.click();
 

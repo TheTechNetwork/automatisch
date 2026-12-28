@@ -1,5 +1,5 @@
 import * as React from 'react';
-import Stack from '@mui/joy/Stack';
+import Stack from '@mui/material/Stack';
 import PropTypes from 'prop-types';
 
 import StringField from '../StringField';

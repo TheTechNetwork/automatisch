@@ -11,7 +11,7 @@ import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 import throttle from 'lodash/throttle';
 import * as React from 'react';
-import { FixedSizeList } from 'react-window';
+import { List as VirtualList } from 'react-window';
 import SearchInput from 'components/SearchInput';
 import useFormatMessage from 'hooks/useFormatMessage';
 import SuggestionItem from './SuggestionItem';
@@ -27,11 +27,6 @@ const computeListHeight = (currentLength) => {
 const getPartialArray = (array, length = array.length) => {
   return array.slice(0, length);
 };
-
-const renderItemFactory = ({ onSuggestionClick }) =>
-  function RenderItem(props) {
-    return <SuggestionItem {...props} onSuggestionClick={onSuggestionClick} />;
-  };
 
 const Suggestions = (props) => {
   const formatMessage = useFormatMessage();
@@ -50,14 +45,6 @@ const Suggestions = (props) => {
       });
     },
     [data],
-  );
-
-  const renderItem = React.useMemo(
-    () =>
-      renderItemFactory({
-        onSuggestionClick,
-      }),
-    [onSuggestionClick],
   );
 
   const expandList = () => {
@@ -100,7 +87,12 @@ const Suggestions = (props) => {
 
   return (
     <Paper elevation={0} sx={{ width: '100%' }}>
-      <Box px={2} pb={2}>
+      <Box
+        sx={{
+          px: 2,
+          pb: 2,
+        }}
+      >
         <SearchInput onChange={onSearchChange} />
       </Box>
 
@@ -128,21 +120,24 @@ const Suggestions = (props) => {
                 timeout="auto"
                 unmountOnExit
               >
-                <FixedSizeList
-                  height={computeListHeight(
-                    getPartialArray(option.output || [], listLength).length,
-                  )}
-                  width="100%"
-                  itemSize={LIST_ITEM_HEIGHT}
-                  itemCount={
+                <VirtualList
+                  style={{
+                    height: computeListHeight(
+                      getPartialArray(option.output || [], listLength).length,
+                    ),
+                  }}
+                  rowComponent={SuggestionItem}
+                  rowCount={
                     getPartialArray(option.output || [], listLength).length
                   }
+                  rowHeight={LIST_ITEM_HEIGHT}
+                  rowProps={{
+                    data: getPartialArray(option.output || [], listLength),
+                    onSuggestionClick,
+                  }}
                   overscanCount={2}
-                  itemData={getPartialArray(option.output || [], listLength)}
                   data-test="power-input-suggestion-group"
-                >
-                  {renderItem}
-                </FixedSizeList>
+                />
 
                 {(option.output?.length || 0) > listLength && (
                   <Button fullWidth onClick={expandList}>

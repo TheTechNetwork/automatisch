@@ -1,5 +1,6 @@
-import FormControl from '@mui/joy/FormControl';
-import Checkbox from '@mui/joy/Checkbox';
+import Checkbox from '@mui/material/Checkbox';
+import FormControl from '@mui/material/FormControl';
+import FormControlLabel from '@mui/material/FormControlLabel';
 import PropTypes from 'prop-types';
 
 function CheckboxField({
@@ -13,13 +14,19 @@ function CheckboxField({
 
   return (
     <FormControl required={required} disabled={readonly}>
-      <Checkbox
-        name={name}
-        label={`${label}${required ? ' *' : ''}`}
-        defaultChecked={defaultChecked}
-        value="true"
-        required={required}
-        disabled={readonly}
+      <FormControlLabel
+        label={label}
+        control={
+          <Checkbox
+            name={name}
+            defaultChecked={defaultChecked}
+            value="true"
+            required={required}
+            disabled={readonly}
+            size="small"
+            sx={{ py: 0 }}
+          />
+        }
       />
     </FormControl>
   );
