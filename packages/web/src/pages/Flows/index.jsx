@@ -111,28 +111,50 @@ export default function Flows() {
         <Container>
           <Grid
             container
+            size={12}
             sx={{ mb: [0, 3] }}
             columnSpacing={1.5}
             rowSpacing={3}
           >
-            <Grid container item xs sm alignItems="center" order={{ xs: 0 }}>
+            <Grid
+              container
+              size={{
+                xs: 'grow',
+                sm: 'grow',
+              }}
+              sx={{
+                alignItems: 'center',
+                order: { xs: 0 },
+              }}
+            >
               <PageTitle>{formatMessage('flows.title')}</PageTitle>
             </Grid>
 
-            <Grid item xs={12} md="auto" order={{ xs: 2, md: 1 }}>
+            <Grid
+              size={{
+                xs: 12,
+                md: 'auto',
+              }}
+              sx={{
+                order: { xs: 2, md: 1 },
+              }}
+            >
               <SearchInput onChange={onSearchChange} value={searchValue} />
             </Grid>
 
             <Grid
               container
-              item
-              display="flex"
               direction="row"
-              xs="auto"
-              sm="auto"
-              gap={1}
-              alignItems="center"
-              order={{ xs: 1 }}
+              size={{
+                xs: 'auto',
+                sm: 'auto',
+              }}
+              sx={{
+                display: 'flex',
+                gap: 1,
+                alignItems: 'center',
+                order: { xs: 1 },
+              }}
             >
               <FlowsButtons />
             </Grid>
@@ -140,14 +162,24 @@ export default function Flows() {
 
           <Divider sx={{ mt: [2, 0], mb: 2 }} />
 
-          <Grid container columnSpacing={2} rowSpacing={2}>
-            <Grid item xs={12} sm={3}>
+          <Grid container size={12} columnSpacing={2} rowSpacing={2}>
+            <Grid
+              size={{
+                xs: 12,
+                sm: 3,
+              }}
+            >
               <Folders />
 
               <Divider sx={{ mt: { xs: 2 }, display: { sm: 'none' } }} />
             </Grid>
 
-            <Grid item xs={12} sm={9}>
+            <Grid
+              size={{
+                xs: 12,
+                sm: 9,
+              }}
+            >
               <FlowFilters />
 
               {(isLoading || navigateToLastPage) && (

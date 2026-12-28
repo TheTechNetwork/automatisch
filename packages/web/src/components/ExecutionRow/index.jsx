@@ -23,11 +23,18 @@ function ExecutionRow(props) {
       <Card sx={{ mb: 1 }}>
         <CardActionArea>
           <CardContent>
-            <Apps direction="row" gap={1} sx={{ gridArea: 'apps' }}>
+            <Apps direction="row" sx={{ gridArea: 'apps', gap: 1 }}>
               <FlowAppIcons steps={flow.steps} />
             </Apps>
 
-            <Title justifyContent="center" alignItems="flex-start" spacing={1}>
+            <Title
+              spacing={1}
+              sx={{
+                gridArea: 'title',
+                justifyContent: 'center',
+                alignItems: 'flex-start',
+              }}
+            >
               <Typography variant="h6" noWrap>
                 {flow.name}
               </Typography>

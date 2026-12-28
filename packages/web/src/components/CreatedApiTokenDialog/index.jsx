@@ -40,23 +40,27 @@ function CreatedApiTokenDialog(props) {
           variant="outlined"
           value={apiToken}
           fullWidth
-          InputLabelProps={{ shrink: true }}
-          InputProps={{
-            readOnly: true,
-            endAdornment: (
-              <InputAdornment position="end">
-                <IconButton
-                  data-test="copy-token-button"
-                  onClick={() => copyValue(apiToken)}
-                  edge="end"
-                >
-                  <ContentCopyIcon color="primary" />
-                </IconButton>
-              </InputAdornment>
-            ),
-          }}
-          inputProps={{
-            'data-test': 'api-token-field',
+          slotProps={{
+            input: {
+              readOnly: true,
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton
+                    data-test="copy-token-button"
+                    onClick={() => copyValue(apiToken)}
+                    edge="end"
+                  >
+                    <ContentCopyIcon color="primary" />
+                  </IconButton>
+                </InputAdornment>
+              ),
+            },
+
+            htmlInput: {
+              'data-test': 'api-token-field',
+            },
+
+            inputLabel: { shrink: true },
           }}
         />
 

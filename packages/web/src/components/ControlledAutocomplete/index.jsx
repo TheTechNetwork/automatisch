@@ -32,6 +32,7 @@ function ControlledAutocomplete(props) {
     showOptionValue,
     renderInput,
     showHelperText = true,
+    slotProps,
     ...autocompleteProps
   } = props;
   let dependsOnValues = [];
@@ -109,14 +110,22 @@ function ControlledAutocomplete(props) {
                 </Typography>
 
                 {showOptionValue && typeof option.value === 'string' && (
-                  <Typography variant="subtitle2" color="text.secondary">
+                  <Typography
+                    variant="subtitle2"
+                    sx={{
+                      color: 'text.secondary',
+                    }}
+                  >
                     {option.value}
                   </Typography>
                 )}
               </Option>
             )}
             renderInput={(params) => renderInput(params, fieldState)}
-            {...(showOptionValue && { ListboxProps: { sx: { p: 0 } } })}
+            slotProps={{
+              ...slotProps,
+              ...(showOptionValue && { listbox: { sx: { p: 0 } } }),
+            }}
           />
           {showHelperText && (
             <FormHelperText
@@ -147,6 +156,7 @@ ControlledAutocomplete.propTypes = {
   options: PropTypes.array,
   renderInput: PropTypes.func.isRequired,
   showHelperText: PropTypes.bool,
+  slotProps: PropTypes.object,
 };
 
 export default ControlledAutocomplete;

@@ -87,7 +87,7 @@ function InputCreator(props) {
             disabled={disabled}
             showOptionValue={showOptionValue}
             shouldUnregister={shouldUnregister}
-            componentsProps={{ popper: { className: 'nowheel' } }}
+            slotProps={{ popper: { className: 'nowheel' } }}
           />
         )}
 

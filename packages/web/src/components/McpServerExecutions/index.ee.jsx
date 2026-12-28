@@ -78,7 +78,13 @@ function ExecutionCard({ execution, mcpServerId }) {
         }}
         onClick={hasData ? handleToggleExpand : undefined}
       >
-        <Stack direction="row" gap={3} alignItems="center">
+        <Stack
+          direction="row"
+          sx={{
+            gap: 3,
+            alignItems: 'center',
+          }}
+        >
           <Box
             sx={{
               display: 'inline-flex',
@@ -129,7 +135,12 @@ function ExecutionCard({ execution, mcpServerId }) {
                 DateTime.DATETIME_FULL_WITH_SECONDS,
               )}
             >
-              <Typography variant="caption" color="text.secondary">
+              <Typography
+                variant="caption"
+                sx={{
+                  color: 'text.secondary',
+                }}
+              >
                 {formatMessage('executionStep.executedAt', {
                   datetime: relativeCreatedAt,
                 })}
@@ -137,7 +148,13 @@ function ExecutionCard({ execution, mcpServerId }) {
             </Tooltip>
           </Box>
 
-          <Box display="flex" alignItems="center" gap={1}>
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 1,
+            }}
+          >
             <Chip
               label={execution.status === 'success' ? 'Success' : 'Error'}
               size="small"
@@ -253,7 +270,13 @@ export default function McpServerExecutions({ mcpServerId }) {
 
   if (isLoading) {
     return (
-      <Box display="flex" justifyContent="center" p={3}>
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'center',
+          p: 3,
+        }}
+      >
         <CircularProgress />
       </Box>
     );

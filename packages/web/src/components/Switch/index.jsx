@@ -55,9 +55,13 @@ function Switch(props) {
                 controllerOnBlur();
                 onBlur?.(...args);
               }}
-              inputRef={(element) => {
-                inputRef.current = element;
-                ref(element);
+              slotProps={{
+                input: {
+                  ref: (element) => {
+                    inputRef.current = element;
+                    ref(element);
+                  },
+                },
               }}
             />
           }

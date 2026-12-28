@@ -19,12 +19,19 @@ function PlanUpgrade() {
   if (!isCloud) return <React.Fragment />;
   return (
     <Container sx={{ py: 3, display: 'flex', justifyContent: 'center' }}>
-      <Grid container item xs={12} sm={9} md={8}>
-        <Grid item xs={12} sx={{ mb: [2, 5] }}>
+      <Grid
+        container
+        size={{
+          xs: 12,
+          sm: 9,
+          md: 8,
+        }}
+      >
+        <Grid sx={{ mb: [2, 5] }} size={12}>
           <PageTitle>{formatMessage('planUpgrade.title')}</PageTitle>
         </Grid>
 
-        <Grid item xs={12} sx={{ mb: 6 }}>
+        <Grid sx={{ mb: 6 }} size={12}>
           <UpgradeFreeTrial />
         </Grid>
       </Grid>

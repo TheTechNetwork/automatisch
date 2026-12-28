@@ -46,8 +46,12 @@ function ControlledCheckbox(props) {
               controllerOnBlur();
               onBlur?.(...args);
             }}
-            inputRef={ref}
             data-test={dataTest}
+            slotProps={{
+              input: {
+                ref: ref,
+              },
+            }}
           />
         );
       }}

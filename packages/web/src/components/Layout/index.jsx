@@ -167,7 +167,11 @@ function PublicLayout({ children }) {
           onClose={closeDrawer}
         />
 
-        <Stack flex={1}>
+        <Stack
+          sx={{
+            flex: 1,
+          }}
+        >
           <Toolbar />
 
           {automatischInfo?.isCloud && <ShutdownAlert />}

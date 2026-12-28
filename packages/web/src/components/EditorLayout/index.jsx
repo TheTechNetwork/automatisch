@@ -61,15 +61,24 @@ export default function EditorLayout() {
     <>
       <TopBar
         direction="row"
-        bgcolor="white"
-        justifyContent="space-between"
-        alignItems="center"
-        boxShadow={1}
-        py={1}
-        px={1}
         className="mui-fixed"
+        sx={{
+          bgcolor: 'white',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          boxShadow: 1,
+          py: 1,
+          px: 1,
+        }}
       >
-        <Box display="flex" flex={1} alignItems="center" justifyContent="start">
+        <Box
+          sx={{
+            display: 'flex',
+            flex: 1,
+            alignItems: 'center',
+            justifyContent: 'start',
+          }}
+        >
           <Tooltip
             placement="right"
             title={formatMessage('flowEditor.goBack')}
@@ -95,8 +104,7 @@ export default function EditorLayout() {
                 onConfirm={onFlowNameUpdate}
                 noWrap
                 iconColor="action"
-                color="text.primary"
-                fontWeight={500}
+                typographySx={{ color: 'text.primary', fontWeight: 500 }}
                 sx={{ display: 'flex', flex: 1, maxWidth: '50vw' }}
               >
                 {flow?.name}
@@ -105,7 +113,13 @@ export default function EditorLayout() {
           </Breadcrumbs>
         </Box>
 
-        <Box pr={1} display="flex" gap={1}>
+        <Box
+          sx={{
+            pr: 1,
+            display: 'flex',
+            gap: 1,
+          }}
+        >
           <Can I="read" a="Flow" passThrough>
             {(allowed) => (
               <Button
@@ -142,9 +156,25 @@ export default function EditorLayout() {
         </Box>
       </TopBar>
 
-      <Stack direction="column" height="100%" flexGrow={1}>
-        <Stack direction="row" flexGrow={1}>
-          <Stack direction="column" flexGrow={1}>
+      <Stack
+        direction="column"
+        sx={{
+          height: '100%',
+          flexGrow: 1,
+        }}
+      >
+        <Stack
+          direction="row"
+          sx={{
+            flexGrow: 1,
+          }}
+        >
+          <Stack
+            direction="column"
+            sx={{
+              flexGrow: 1,
+            }}
+          >
             <EditorProvider value={{ readOnly: !!flow?.active }}>
               <ReactFlowProvider>
                 {!flow && !isFlowLoading && 'not found'}
@@ -160,7 +190,6 @@ export default function EditorLayout() {
         open={!!flow?.active}
         message={formatMessage('flowEditor.publishedFlowCannotBeUpdated')}
         anchorOrigin={{ horizontal: 'center', vertical: 'bottom' }}
-        ContentProps={{ sx: { fontWeight: 300 } }}
         action={
           <Button
             variant="contained"
@@ -171,6 +200,9 @@ export default function EditorLayout() {
             {formatMessage('flowEditor.unpublish')}
           </Button>
         }
+        slotProps={{
+          content: { sx: { fontWeight: 300 } },
+        }}
       />
     </>
   );

@@ -1,5 +1,5 @@
 import { yupResolver } from '@hookform/resolvers/yup';
-import LoadingButton from '@mui/lab/LoadingButton';
+import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
 import Alert from '@mui/material/Alert';
 import Typography from '@mui/material/Typography';
@@ -118,7 +118,7 @@ export default function ResetPasswordForm() {
               </Alert>
             )}
 
-            <LoadingButton
+            <Button
               type="submit"
               variant="contained"
               data-test="submit-button"
@@ -129,7 +129,7 @@ export default function ResetPasswordForm() {
               fullWidth
             >
               {formatMessage('acceptInvitationForm.submit')}
-            </LoadingButton>
+            </Button>
           </>
         )}
       />

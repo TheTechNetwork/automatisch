@@ -45,7 +45,9 @@ function ListItemLink(props) {
         <ListItemIcon sx={{ minWidth: 52 }}>{icon}</ListItemIcon>
         <ListItemText
           primary={primary}
-          primaryTypographyProps={{ variant: 'body1' }}
+          slotProps={{
+            primary: { variant: 'body1' },
+          }}
         />
       </ListItem>
     </li>

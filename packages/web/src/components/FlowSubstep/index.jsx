@@ -63,7 +63,12 @@ function FlowSubstep(props) {
             </Alert>
           )}
           {!!args?.length && (
-            <Stack width="100%" spacing={2}>
+            <Stack
+              spacing={2}
+              sx={{
+                width: '100%',
+              }}
+            >
               {args.map((argument) => (
                 <InputCreator
                   key={argument.key}

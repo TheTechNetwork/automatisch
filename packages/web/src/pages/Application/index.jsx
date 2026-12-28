@@ -72,7 +72,7 @@ export default function Application() {
 
   const currentUserAbility = useCurrentUserAbility();
 
-  const goToApplicationPage = () => navigate('connections');
+  const goToApplicationPage = () => navigate(URLS.APP_CONNECTIONS(appKey));
 
   const connectionOptions = React.useMemo(() => {
     const addCustomConnection = {
@@ -121,8 +121,15 @@ export default function Application() {
     <>
       <Box sx={{ py: 3 }}>
         <Container>
-          <Grid container sx={{ mb: 3 }} alignItems="center">
-            <Grid item xs="auto" sx={{ mr: 3 }}>
+          <Grid
+            container
+            size={12}
+            sx={{
+              alignItems: 'center',
+              mb: 3,
+            }}
+          >
+            <Grid sx={{ mr: 3 }} size="auto">
               <AppIcon
                 url={app.iconUrl}
                 color={app.primaryColor}
@@ -130,11 +137,11 @@ export default function Application() {
               />
             </Grid>
 
-            <Grid item xs>
+            <Grid size="grow">
               <PageTitle>{app.name}</PageTitle>
             </Grid>
 
-            <Grid item xs="auto">
+            <Grid size="auto">
               <Routes>
                 <Route
                   path={`${URLS.FLOWS}/*`}
@@ -176,8 +183,8 @@ export default function Application() {
             </Grid>
           </Grid>
 
-          <Grid container>
-            <Grid item xs>
+          <Grid container size={12}>
+            <Grid size="grow">
               <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 2 }}>
                 <Tabs
                   variant={matchSmallScreens ? 'fullWidth' : undefined}

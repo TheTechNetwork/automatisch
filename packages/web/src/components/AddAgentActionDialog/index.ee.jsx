@@ -55,9 +55,13 @@ export default function AddAgentActionDialog({ agentId, onClose }) {
     },
   );
 
-  const { data: actions, isLoading: isActionsLoading } = useActions(selectedApp?.key);
-  const { data: connections, isLoading: isConnectionsLoading } = useAppConnections(selectedApp?.key);
-  const { mutateAsync: createAgentTool, isLoading: isCreatingTool } = useCreateAgentTool(agentId);
+  const { data: actions, isLoading: isActionsLoading } = useActions(
+    selectedApp?.key,
+  );
+  const { data: connections, isLoading: isConnectionsLoading } =
+    useAppConnections(selectedApp?.key);
+  const { mutateAsync: createAgentTool, isLoading: isCreatingTool } =
+    useCreateAgentTool(agentId);
 
   const fetchData = React.useMemo(() => debounce(mutate, 300), [mutate]);
 
@@ -90,7 +94,10 @@ export default function AddAgentActionDialog({ agentId, onClose }) {
   const handleAddSelectedActions = async () => {
     const requiresConnection = selectedApp?.supportsConnections;
 
-    if (selectedActions.size === 0 || (requiresConnection && !selectedConnection)) {
+    if (
+      selectedActions.size === 0 ||
+      (requiresConnection && !selectedConnection)
+    ) {
       return;
     }
 
@@ -127,22 +134,30 @@ export default function AddAgentActionDialog({ agentId, onClose }) {
     if (selectedActions.size === actions?.data?.length) {
       setSelectedActions(new Set());
     } else {
-      const allActionKeys = new Set(actions?.data?.map(action => action.key) || []);
+      const allActionKeys = new Set(
+        actions?.data?.map((action) => action.key) || [],
+      );
       setSelectedActions(allActionKeys);
     }
   };
 
-  const isAllSelected = selectedActions.size === actions?.data?.length && actions?.data?.length > 0;
+  const isAllSelected =
+    selectedActions.size === actions?.data?.length && actions?.data?.length > 0;
 
   const connectionOptions = React.useMemo(() => {
-    return connections?.data?.map(connection => ({
-      label: connection?.formattedData?.screenName ?? 'Unnamed',
-      value: connection?.id,
-      connection: connection
-    })) || [];
+    return (
+      connections?.data?.map((connection) => ({
+        label: connection?.formattedData?.screenName ?? 'Unnamed',
+        value: connection?.id,
+        connection: connection,
+      })) || []
+    );
   }, [connections?.data]);
 
-  const selectedConnectionOption = connectionOptions.find(option => option.value === selectedConnection?.id) || null;
+  const selectedConnectionOption =
+    connectionOptions.find(
+      (option) => option.value === selectedConnection?.id,
+    ) || null;
 
   return (
     <Dialog
@@ -160,13 +175,16 @@ export default function AddAgentActionDialog({ agentId, onClose }) {
       <DialogTitle>
         {step === 'selectApp'
           ? formatMessage('addAgentActionDialog.title')
-          : formatMessage('addAgentActionDialog.selectAction')
-        }
+          : formatMessage('addAgentActionDialog.selectAction')}
       </DialogTitle>
 
       {step === 'selectApp' && (
         <>
-          <Box px={3}>
+          <Box
+            sx={{
+              px: 3,
+            }}
+          >
             <FormControl
               variant="outlined"
               fullWidth
@@ -208,10 +226,12 @@ export default function AddAgentActionDialog({ agentId, onClose }) {
 
               {!isLoading &&
                 apps?.data.map((app) => (
-                  <ListItem disablePadding key={app.name} data-test="app-list-item">
-                    <ListItemButton
-                      onClick={() => handleAppSelect(app)}
-                    >
+                  <ListItem
+                    disablePadding
+                    key={app.name}
+                    data-test="app-list-item"
+                  >
+                    <ListItemButton onClick={() => handleAppSelect(app)}>
                       <ListItemIcon sx={{ minWidth: 74 }}>
                         <AppIcon
                           color={app.primaryColor}
@@ -222,8 +242,12 @@ export default function AddAgentActionDialog({ agentId, onClose }) {
 
                       <ListItemText
                         primary={app.name}
-                        primaryTypographyProps={{
-                          sx: { color: (theme) => theme.palette.text.primary },
+                        slotProps={{
+                          primary: {
+                            sx: {
+                              color: (theme) => theme.palette.text.primary,
+                            },
+                          },
                         }}
                       />
                     </ListItemButton>
@@ -236,9 +260,27 @@ export default function AddAgentActionDialog({ agentId, onClose }) {
 
       {step === 'selectAction' && (
         <>
-          <Box px={3} pb={2}>
-            <Box display="flex" alignItems="center" justifyContent="space-between" mb={2}>
-              <Box display="flex" alignItems="center" gap={1}>
+          <Box
+            sx={{
+              px: 3,
+              pb: 2,
+            }}
+          >
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                mb: 2,
+              }}
+            >
+              <Box
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 1,
+                }}
+              >
                 <AppIcon
                   color={selectedApp.primaryColor}
                   url={selectedApp.iconUrl}
@@ -257,15 +299,19 @@ export default function AddAgentActionDialog({ agentId, onClose }) {
                 >
                   {isAllSelected
                     ? formatMessage('addAgentActionDialog.unselectAll')
-                    : formatMessage('addAgentActionDialog.selectAll')
-                  }
+                    : formatMessage('addAgentActionDialog.selectAll')}
                 </Button>
               )}
             </Box>
           </Box>
 
           {selectedApp?.supportsConnections && (
-            <Box px={3} pb={2}>
+            <Box
+              sx={{
+                px: 3,
+                pb: 2,
+              }}
+            >
               <Autocomplete
                 fullWidth
                 loading={isConnectionsLoading}
@@ -275,14 +321,24 @@ export default function AddAgentActionDialog({ agentId, onClose }) {
                   setSelectedConnection(newValue?.connection || null);
                 }}
                 getOptionLabel={(option) => option?.label || ''}
-                isOptionEqualToValue={(option, value) => option?.value === value?.value}
+                isOptionEqualToValue={(option, value) =>
+                  option?.value === value?.value
+                }
                 renderInput={(params) => (
                   <TextField
                     {...params}
-                    label={formatMessage('addAgentActionDialog.selectConnection')}
+                    label={formatMessage(
+                      'addAgentActionDialog.selectConnection',
+                    )}
                     required
                     error={!selectedConnection && selectedActions.size > 0}
-                    helperText={!selectedConnection && selectedActions.size > 0 ? formatMessage('addAgentActionDialog.connectionRequired') : ''}
+                    helperText={
+                      !selectedConnection && selectedActions.size > 0
+                        ? formatMessage(
+                            'addAgentActionDialog.connectionRequired',
+                          )
+                        : ''
+                    }
                   />
                 )}
                 data-test="connection-autocomplete"
@@ -316,12 +372,14 @@ export default function AddAgentActionDialog({ agentId, onClose }) {
                         borderColor: (theme) => theme.palette.primary.main,
                         borderWidth: 2,
                         borderStyle: 'solid',
-                      })
+                      }),
                     }}
                     onClick={() => handleActionToggle(action)}
                     data-test="action-card"
                   >
-                    <CardContent sx={{ display: 'flex', alignItems: 'flex-start', gap: 2 }}>
+                    <CardContent
+                      sx={{ display: 'flex', alignItems: 'flex-start', gap: 2 }}
+                    >
                       <Checkbox
                         checked={selectedActions.has(action.key)}
                         onChange={() => handleActionToggle(action)}
@@ -333,15 +391,17 @@ export default function AddAgentActionDialog({ agentId, onClose }) {
                           variant="subtitle1"
                           sx={{
                             fontWeight: 'bold',
-                            mb: 0.5
+                            mb: 0.5,
                           }}
                         >
                           {action.name}
                         </Typography>
                         <Typography
                           variant="body2"
-                          color="text.secondary"
-                          sx={{ fontWeight: 'normal' }}
+                          sx={{
+                            color: 'text.secondary',
+                            fontWeight: 'normal',
+                          }}
                         >
                           {action.description}
                         </Typography>
@@ -371,13 +431,18 @@ export default function AddAgentActionDialog({ agentId, onClose }) {
             variant="contained"
             color="primary"
             onClick={handleAddSelectedActions}
-            disabled={selectedActions.size === 0 || (selectedApp?.supportsConnections && !selectedConnection) || isCreatingTool}
+            disabled={
+              selectedActions.size === 0 ||
+              (selectedApp?.supportsConnections && !selectedConnection) ||
+              isCreatingTool
+            }
             data-test="add-actions-button"
           >
-            {isCreatingTool
-              ? <CircularProgress size={20} />
-              : `${formatMessage('addAgentActionDialog.add')} (${selectedActions.size})`
-            }
+            {isCreatingTool ? (
+              <CircularProgress size={20} />
+            ) : (
+              `${formatMessage('addAgentActionDialog.add')} (${selectedActions.size})`
+            )}
           </Button>
         </DialogActions>
       )}

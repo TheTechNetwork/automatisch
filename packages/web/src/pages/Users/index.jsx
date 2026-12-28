@@ -12,15 +12,46 @@ function UsersPage() {
   const formatMessage = useFormatMessage();
   return (
     <Container sx={{ py: 3, display: 'flex', justifyContent: 'center' }}>
-      <Grid container item xs={12} sm={10} md={9}>
-        <Grid container sx={{ mb: [0, 3] }} columnSpacing={1.5} rowSpacing={3}>
-          <Grid container item xs sm alignItems="center">
+      <Grid
+        container
+        size={{
+          xs: 12,
+          sm: 10,
+          md: 9,
+        }}
+      >
+        <Grid
+          container
+          size={12}
+          sx={{ mb: [0, 3] }}
+          columnSpacing={1.5}
+          rowSpacing={3}
+        >
+          <Grid
+            container
+            size={{
+              xs: 'grow',
+              sm: 'grow',
+            }}
+            sx={{
+              alignItems: 'center',
+            }}
+          >
             <PageTitle data-test="users-page-title">
               {formatMessage('usersPage.title')}
             </PageTitle>
           </Grid>
 
-          <Grid container item xs="auto" sm="auto" alignItems="center">
+          <Grid
+            container
+            size={{
+              xs: 'auto',
+              sm: 'auto',
+            }}
+            sx={{
+              alignItems: 'center',
+            }}
+          >
             <ConditionalIconButton
               type="submit"
               variant="contained"
@@ -37,7 +68,13 @@ function UsersPage() {
           </Grid>
         </Grid>
 
-        <Grid item xs={12} justifyContent="flex-end" sx={{ pt: 5 }}>
+        <Grid
+          size={12}
+          sx={{
+            justifyContent: 'flex-end',
+            pt: 5,
+          }}
+        >
           <UserList />
         </Grid>
       </Grid>

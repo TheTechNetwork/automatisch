@@ -5,7 +5,7 @@ import useFormatMessage from 'hooks/useFormatMessage';
 import Divider from '@mui/material/Divider';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
-import LoadingButton from '@mui/lab/LoadingButton';
+import Button from '@mui/material/Button';
 
 import Form from 'components/Form';
 import { Switch } from './style';
@@ -93,7 +93,7 @@ function AdminApplicationSettings({ appKey }) {
           </Stack>
 
           <Stack>
-            <LoadingButton
+            <Button
               data-test="submit-button"
               type="submit"
               variant="contained"
@@ -103,7 +103,7 @@ function AdminApplicationSettings({ appKey }) {
               disabled={!isDirty || loading || appLoading}
             >
               {formatMessage('adminAppsSettings.save')}
-            </LoadingButton>
+            </Button>
           </Stack>
         </Paper>
       )}

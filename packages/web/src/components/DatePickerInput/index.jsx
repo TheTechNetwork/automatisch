@@ -21,6 +21,7 @@ export default function DatePickerInput({
     onChange,
     disableFuture,
     disableHighlightToday: true,
+    slotProps: { textField: { fullWidth: true } },
     minDate,
     maxDate,
     format,

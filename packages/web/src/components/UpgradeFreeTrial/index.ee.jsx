@@ -46,7 +46,12 @@ export default function UpgradeFreeTrial() {
       <Card sx={{ mb: 3, p: 2 }}>
         <CardContent>
           <Box sx={{ mb: 1, display: 'flex', justifyContent: 'space-between' }}>
-            <Typography variant="h6" fontWeight="bold">
+            <Typography
+              variant="h6"
+              sx={{
+                fontWeight: 'bold',
+              }}
+            >
               Upgrade your free trial
             </Typography>
             {/* <Chip label="Active" color="success" /> */}
@@ -54,11 +59,12 @@ export default function UpgradeFreeTrial() {
           <Divider sx={{ mb: 3 }} />
           <Grid
             container
-            item
-            xs={12}
             spacing={1}
-            sx={{ mb: 2 }}
-            alignItems="stretch"
+            size={12}
+            sx={{
+              alignItems: 'stretch',
+              mb: 2,
+            }}
           >
             <TableContainer component={Paper}>
               <Table>

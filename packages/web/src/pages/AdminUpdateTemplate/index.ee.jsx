@@ -1,4 +1,4 @@
-import LoadingButton from '@mui/lab/LoadingButton';
+import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
 import Stack from '@mui/material/Stack';
 import Alert from '@mui/material/Alert';
@@ -36,16 +36,28 @@ function AdminUpdateTemplatePage() {
 
   return (
     <Container sx={{ py: 3, display: 'flex', justifyContent: 'center' }}>
-      <Grid container item xs={12} sm={10} md={9}>
-        <Grid container item xs={12} sx={{ mb: [2, 5] }}>
+      <Grid
+        container
+        size={{
+          xs: 12,
+          sm: 10,
+          md: 9,
+        }}
+      >
+        <Grid container sx={{ mb: [2, 5] }} size={12}>
           <PageTitle>{formatMessage('adminTemplatePage.title')}</PageTitle>
         </Grid>
 
-        <Grid item xs={12} sx={{ pt: 5, pb: 5 }}>
+        <Grid sx={{ pt: 5, pb: 5 }} size={12}>
           <Stack spacing={5}></Stack>
           {!isTemplateLoading && (
             <Form onSubmit={handleFormSubmit} defaultValues={template?.data}>
-              <Stack direction="column" gap={2}>
+              <Stack
+                direction="column"
+                sx={{
+                  gap: 2,
+                }}
+              >
                 <TextField
                   data-test="template-name-input"
                   name="name"
@@ -54,7 +66,7 @@ function AdminUpdateTemplatePage() {
                   disabled={!template}
                 />
 
-                <LoadingButton
+                <Button
                   type="submit"
                   variant="contained"
                   color="primary"
@@ -64,7 +76,7 @@ function AdminUpdateTemplatePage() {
                   disabled={!template}
                 >
                   {formatMessage('adminUpdateTemplate.submit')}
-                </LoadingButton>
+                </Button>
               </Stack>
             </Form>
           )}

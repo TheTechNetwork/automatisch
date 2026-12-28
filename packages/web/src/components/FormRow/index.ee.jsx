@@ -50,10 +50,12 @@ function FormRow(props) {
         >
           <CardContent>
             <Title
-              justifyContent="center"
-              alignItems="flex-start"
               spacing={1}
-              sx={{ gridArea: 'title' }}
+              sx={{
+                gridArea: 'title',
+                justifyContent: 'center',
+                alignItems: 'flex-start',
+              }}
             >
               <Typography variant="h6" noWrap>
                 {form?.name}

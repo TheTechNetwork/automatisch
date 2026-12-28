@@ -7,11 +7,13 @@ import InstallationForm from 'components/InstallationForm';
 export default function Installation() {
   return (
     <Stack
-      alignItems="center"
-      justifyContent="center"
-      flexDirection="column"
-      py={3}
-      flex={1}
+      sx={{
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexDirection: 'column',
+        py: 3,
+        flex: 1,
+      }}
     >
       <Container maxWidth="sm">
         <InstallationForm />

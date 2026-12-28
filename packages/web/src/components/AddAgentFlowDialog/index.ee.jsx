@@ -40,7 +40,8 @@ export default function AddAgentFlowDialog({ agentId, onClose }) {
     onlyOwnedFlows: true,
   });
 
-  const { mutateAsync: createAgentTool, isLoading: isCreatingTool } = useCreateAgentTool(agentId);
+  const { mutateAsync: createAgentTool, isLoading: isCreatingTool } =
+    useCreateAgentTool(agentId);
 
   const handleFlowToggle = (flow) => {
     const newSelectedFlows = new Set(selectedFlows);
@@ -59,7 +60,7 @@ export default function AddAgentFlowDialog({ agentId, onClose }) {
 
     try {
       // Create agent tools for all selected flows
-      const promises = Array.from(selectedFlows).map(flowId => {
+      const promises = Array.from(selectedFlows).map((flowId) => {
         const payload = {
           type: 'flow',
           flowId: flowId,
@@ -83,7 +84,7 @@ export default function AddAgentFlowDialog({ agentId, onClose }) {
     const allFlows = flows?.data || [];
 
     // Only show published flows for agent tools
-    const filtered = allFlows.filter(flow => {
+    const filtered = allFlows.filter((flow) => {
       const isPublished = flow.status === 'published';
       return isPublished;
     });
@@ -105,9 +106,7 @@ export default function AddAgentFlowDialog({ agentId, onClose }) {
       }}
       data-test="add-agent-flow-dialog"
     >
-      <DialogTitle>
-        {formatMessage('addAgentFlowDialog.title')}
-      </DialogTitle>
+      <DialogTitle>{formatMessage('addAgentFlowDialog.title')}</DialogTitle>
 
       <DialogContent>
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -140,17 +139,29 @@ export default function AddAgentFlowDialog({ agentId, onClose }) {
           )}
 
           {!isLoading && filteredFlows.length === 0 && (
-            <Typography variant="body2" color="text.secondary" sx={{ textAlign: 'center', p: 2 }}>
+            <Typography
+              variant="body2"
+              sx={{
+                color: 'text.secondary',
+                textAlign: 'center',
+                p: 2,
+              }}
+            >
               {flowName
                 ? formatMessage('addAgentFlowDialog.noFlowsFound')
-                : formatMessage('addAgentFlowDialog.noPublishedFlows')
-              }
+                : formatMessage('addAgentFlowDialog.noPublishedFlows')}
             </Typography>
           )}
 
           {!isLoading && filteredFlows.length > 0 && (
             <Box>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+              <Typography
+                variant="body2"
+                sx={{
+                  color: 'text.secondary',
+                  mb: 1,
+                }}
+              >
                 {formatMessage('addAgentFlowDialog.selectFlow')}
               </Typography>
 
@@ -165,14 +176,15 @@ export default function AddAgentFlowDialog({ agentId, onClose }) {
                         transition: 'all 0.2s ease-in-out',
                         '&:hover': {
                           boxShadow: 2,
-                          backgroundColor: (theme) => theme.palette.action.hover,
+                          backgroundColor: (theme) =>
+                            theme.palette.action.hover,
                         },
                         ...(selectedFlows.has(flow.id) && {
                           boxShadow: 2,
                           borderColor: (theme) => theme.palette.primary.main,
                           borderWidth: 2,
                           borderStyle: 'solid',
-                        })
+                        }),
                       }}
                       onClick={() => handleFlowToggle(flow)}
                       data-test="flow-card"
@@ -181,14 +193,16 @@ export default function AddAgentFlowDialog({ agentId, onClose }) {
                         selected={selectedFlows.has(flow.id)}
                         sx={{ p: 0 }}
                       >
-                        <CardContent sx={{
-                          flex: 1,
-                          py: 1.5,
-                          '&:last-child': { pb: 1.5 },
-                          display: 'flex',
-                          alignItems: 'flex-start',
-                          gap: 2
-                        }}>
+                        <CardContent
+                          sx={{
+                            flex: 1,
+                            py: 1.5,
+                            '&:last-child': { pb: 1.5 },
+                            display: 'flex',
+                            alignItems: 'flex-start',
+                            gap: 2,
+                          }}
+                        >
                           <FormControlLabel
                             control={
                               <Checkbox
@@ -208,13 +222,19 @@ export default function AddAgentFlowDialog({ agentId, onClose }) {
                               component="div"
                               sx={{
                                 fontWeight: 'bold',
-                                mb: 1
+                                mb: 1,
                               }}
                             >
                               {flow.name}
                             </Typography>
 
-                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                            <Box
+                              sx={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: 1,
+                              }}
+                            >
                               <FlowAppIcons steps={flow.steps} />
                             </Box>
                           </Box>
@@ -230,7 +250,11 @@ export default function AddAgentFlowDialog({ agentId, onClose }) {
       </DialogContent>
 
       <DialogActions>
-        <Button onClick={onClose} disabled={isCreatingTool} data-test="cancel-button">
+        <Button
+          onClick={onClose}
+          disabled={isCreatingTool}
+          data-test="cancel-button"
+        >
           {formatMessage('addAgentFlowDialog.cancel')}
         </Button>
         <Button

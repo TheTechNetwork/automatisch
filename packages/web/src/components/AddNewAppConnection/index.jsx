@@ -72,7 +72,11 @@ function AddNewAppConnection(props) {
     >
       <DialogTitle>{formatMessage('apps.addNewAppConnection')}</DialogTitle>
 
-      <Box px={3}>
+      <Box
+        sx={{
+          px: 3,
+        }}
+      >
         <FormControl
           variant="outlined"
           fullWidth
@@ -129,8 +133,10 @@ function AddNewAppConnection(props) {
 
                   <ListItemText
                     primary={app.name}
-                    primaryTypographyProps={{
-                      sx: { color: (theme) => theme.palette.text.primary },
+                    slotProps={{
+                      primary: {
+                        sx: { color: (theme) => theme.palette.text.primary },
+                      },
                     }}
                   />
                 </ListItemButton>

@@ -53,28 +53,43 @@ export default function AdminApplication() {
 
   const app = data?.data || {};
 
-  const goToAuthClientsPage = () => navigate('oauth-clients');
+  const goToAuthClientsPage = () =>
+    navigate(URLS.ADMIN_APP_AUTH_CLIENTS(appKey));
 
   if (loading) return null;
 
   return (
     <>
       <Container sx={{ py: 3, display: 'flex', justifyContent: 'center' }}>
-        <Grid container item xs={12} sm={10} md={9}>
-          <Grid container sx={{ mb: 3 }} alignItems="center">
-            <Grid item xs="auto" sx={{ mr: 3 }}>
+        <Grid
+          container
+          size={{
+            xs: 12,
+            sm: 10,
+            md: 9,
+          }}
+        >
+          <Grid
+            container
+            size={12}
+            sx={{
+              alignItems: 'center',
+              mb: 3,
+            }}
+          >
+            <Grid sx={{ mr: 3 }} size="auto">
               <AppIcon
                 url={app.iconUrl}
                 color={app.primaryColor}
                 name={app.name}
               />
             </Grid>
-            <Grid item xs>
+            <Grid size="grow">
               <PageTitle>{app.name}</PageTitle>
             </Grid>
           </Grid>
-          <Grid container>
-            <Grid item xs>
+          <Grid container size={12}>
+            <Grid size="grow">
               <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 2 }}>
                 <Tabs
                   variant={matchSmallScreens ? 'fullWidth' : undefined}

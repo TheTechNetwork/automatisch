@@ -1,6 +1,6 @@
 import * as React from 'react';
 import PropTypes from 'prop-types';
-import LoadingButton from '@mui/lab/LoadingButton';
+import Button from '@mui/material/Button';
 import Alert from '@mui/material/Alert';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
@@ -63,7 +63,7 @@ function AdminApplicationOAuthClientDialog(props) {
                   {authFields?.map((field) => (
                     <InputCreator key={field.key} schema={field} />
                   ))}
-                  <LoadingButton
+                  <Button
                     data-test="submit-auth-client-form"
                     type="submit"
                     variant="contained"
@@ -73,7 +73,7 @@ function AdminApplicationOAuthClientDialog(props) {
                     disabled={disabled || !isDirty}
                   >
                     {formatMessage('oauthClient.buttonSubmit')}
-                  </LoadingButton>
+                  </Button>
                 </>
               )}
             ></Form>

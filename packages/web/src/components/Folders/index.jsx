@@ -106,7 +106,12 @@ export default function Folders() {
         key={folder.id}
         disablePadding
         secondaryAction={
-          <Stack direction="row" gap={1}>
+          <Stack
+            direction="row"
+            sx={{
+              gap: 1,
+            }}
+          >
             <IconButton
               data-test="edit-folder"
               edge="end"

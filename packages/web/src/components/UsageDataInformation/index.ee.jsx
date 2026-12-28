@@ -43,7 +43,12 @@ function BillingCard(props) {
           {name}
         </Typography>
 
-        <Typography variant="h6" fontWeight="bold">
+        <Typography
+          variant="h6"
+          sx={{
+            fontWeight: 'bold',
+          }}
+        >
           {title || '---'}
         </Typography>
       </CardContent>
@@ -82,7 +87,12 @@ function Action(props) {
   }
 
   return (
-    <Typography variant="subtitle2" pb={1}>
+    <Typography
+      variant="subtitle2"
+      sx={{
+        pb: 1,
+      }}
+    >
       {text}
     </Typography>
   );
@@ -163,7 +173,12 @@ export default function UsageDataInformation() {
       <Card sx={{ mb: 3, p: 2 }}>
         <CardContent sx={{ display: 'flex', flexDirection: 'column' }}>
           <Box sx={{ mb: 1, display: 'flex', justifyContent: 'space-between' }}>
-            <Typography variant="h6" fontWeight="bold">
+            <Typography
+              variant="h6"
+              sx={{
+                fontWeight: 'bold',
+              }}
+            >
               {formatMessage('usageDataInformation.subscriptionPlan')}
             </Typography>
 
@@ -176,13 +191,19 @@ export default function UsageDataInformation() {
 
           <Grid
             container
-            item
-            xs={12}
             spacing={1}
-            sx={{ mb: [2, 2, 8] }}
-            alignItems="stretch"
+            size={12}
+            sx={{
+              alignItems: 'stretch',
+              mb: [2, 2, 8],
+            }}
           >
-            <Grid item xs={12} md={4}>
+            <Grid
+              size={{
+                xs: 12,
+                md: 4,
+              }}
+            >
               <BillingCard
                 name={formatMessage('usageDataInformation.monthlyQuota')}
                 title={billingInfo.monthlyQuota.title}
@@ -191,7 +212,12 @@ export default function UsageDataInformation() {
               />
             </Grid>
 
-            <Grid item xs={12} md={4}>
+            <Grid
+              size={{
+                xs: 12,
+                md: 4,
+              }}
+            >
               <BillingCard
                 name={formatMessage('usageDataInformation.nextBillAmount')}
                 title={billingInfo.nextBillAmount.title}
@@ -200,7 +226,12 @@ export default function UsageDataInformation() {
               />
             </Grid>
 
-            <Grid item xs={12} md={4}>
+            <Grid
+              size={{
+                xs: 12,
+                md: 4,
+              }}
+            >
               <BillingCard
                 name={formatMessage('usageDataInformation.nextBillDate')}
                 title={billingInfo.nextBillDate.title}
@@ -211,7 +242,12 @@ export default function UsageDataInformation() {
           </Grid>
 
           <Box>
-            <Typography variant="h6" fontWeight="bold">
+            <Typography
+              variant="h6"
+              sx={{
+                fontWeight: 'bold',
+              }}
+            >
               {formatMessage('usageDataInformation.yourUsage')}
             </Typography>
 

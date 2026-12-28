@@ -14,7 +14,6 @@ import JSONViewer from 'components/JSONViewer';
 import WebhookUrlInfo from 'components/WebhookUrlInfo';
 import FlowSubstepTitle from 'components/FlowSubstepTitle';
 import Button from '@mui/material/Button';
-import LoadingButton from '@mui/lab/LoadingButton';
 import { useQueryClient } from '@tanstack/react-query';
 import { StepPropType, SubstepPropType } from 'propTypes/propTypes';
 
@@ -94,11 +93,7 @@ function TestSubstep(props) {
   return (
     <React.Fragment>
       <FlowSubstepTitle expanded={expanded} onClick={onToggle} title={name} />
-      <Collapse
-        in={expanded}
-        timeout={0}
-        unmountOnExit
-      >
+      <Collapse in={expanded} timeout={0} unmountOnExit>
         <ListItem
           sx={{
             pt: 2,
@@ -155,7 +150,7 @@ function TestSubstep(props) {
                 {formatMessage('flowEditor.continue')}
               </Button>
 
-              <LoadingButton
+              <Button
                 variant="contained"
                 color="primary"
                 onClick={handleTestAndContinue}
@@ -165,10 +160,10 @@ function TestSubstep(props) {
                 data-test="flow-substep-continue-button"
               >
                 {formatMessage('flowEditor.testAndContinue')}
-              </LoadingButton>
+              </Button>
             </Box>
           ) : (
-            <LoadingButton
+            <Button
               fullWidth
               variant="contained"
               color="primary"
@@ -179,7 +174,7 @@ function TestSubstep(props) {
               data-test="flow-substep-continue-button"
             >
               {formatMessage('flowEditor.continue')}
-            </LoadingButton>
+            </Button>
           )}
         </ListItem>
       </Collapse>

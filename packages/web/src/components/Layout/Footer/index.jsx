@@ -46,8 +46,19 @@ const LayoutFooter = () => {
   ];
 
   return (
-    <Box mt="auto" position="sticky" bottom={0}>
-      <Box bgcolor="common.white" mt={4}>
+    <Box
+      sx={{
+        mt: 'auto',
+        position: 'sticky',
+        bottom: 0,
+      }}
+    >
+      <Box
+        sx={{
+          bgcolor: 'common.white',
+          mt: 4,
+        }}
+      >
         <Divider />
 
         <Box

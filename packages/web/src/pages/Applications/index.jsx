@@ -36,22 +36,49 @@ export default function Applications() {
   return (
     <Box sx={{ py: 3 }}>
       <Container>
-        <Grid container sx={{ mb: [0, 3] }} columnSpacing={1.5} rowSpacing={3}>
-          <Grid container item xs sm alignItems="center" order={{ xs: 0 }}>
+        <Grid
+          container
+          size={12}
+          sx={{ mb: [0, 3] }}
+          columnSpacing={1.5}
+          rowSpacing={3}
+        >
+          <Grid
+            container
+            size={{
+              xs: 'grow',
+              sm: 'grow',
+            }}
+            sx={{
+              alignItems: 'center',
+              order: { xs: 0 },
+            }}
+          >
             <PageTitle>{formatMessage('apps.title')}</PageTitle>
           </Grid>
 
-          <Grid item xs={12} sm="auto" order={{ xs: 2, sm: 1 }}>
+          <Grid
+            size={{
+              xs: 12,
+              sm: 'auto',
+            }}
+            sx={{
+              order: { xs: 2, sm: 1 },
+            }}
+          >
             <SearchInput onChange={onSearchChange} />
           </Grid>
 
           <Grid
             container
-            item
-            xs="auto"
-            sm="auto"
-            alignItems="center"
-            order={{ xs: 1, sm: 2 }}
+            size={{
+              xs: 'auto',
+              sm: 'auto',
+            }}
+            sx={{
+              alignItems: 'center',
+              order: { xs: 1, sm: 2 },
+            }}
           >
             <Can I="manage" a="Connection" passThrough>
               {(allowed) => (

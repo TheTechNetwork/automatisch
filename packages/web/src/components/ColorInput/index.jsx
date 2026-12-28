@@ -21,14 +21,12 @@ function ColorInput(props) {
       shouldUnregister={shouldUnregister}
       render={({ field }) => (
         <MuiColorInput
-          Adornment={ColorButton}
           format="hex"
           {...textFieldProps}
           {...field}
           disabled={disabled}
-          inputProps={{
-            'data-test': 'color-text-field',
-          }}
+          slots={{ colorButton: ColorButton }}
+          slotProps={{ htmlInput: { 'data-test': 'color-text-field' } }}
         />
       )}
     />

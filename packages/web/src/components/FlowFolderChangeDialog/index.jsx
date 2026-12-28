@@ -1,7 +1,7 @@
 import Alert from '@mui/material/Alert';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
-import LoadingButton from '@mui/lab/LoadingButton';
+import Button from '@mui/material/Button';
 import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
@@ -99,17 +99,21 @@ function FlowFolderChangeDialog(props) {
               <TextField
                 {...params}
                 label={formatMessage('flowFolderChangeDialog.folderInputLabel')}
-                InputProps={{
-                  ...params.InputProps,
-                  endAdornment: (
-                    <>
-                      {(isFoldersLoading || isFlowFolderLoading) && (
-                        <CircularProgress color="inherit" size={20} />
-                      )}
+                slotProps={{
+                  ...params.slotProps,
 
-                      {params.InputProps.endAdornment}
-                    </>
-                  ),
+                  input: {
+                    ...params.slotProps.input,
+                    endAdornment: (
+                      <>
+                        {(isFoldersLoading || isFlowFolderLoading) && (
+                          <CircularProgress color="inherit" size={20} />
+                        )}
+
+                        {params.slotProps.input.endAdornment}
+                      </>
+                    ),
+                  },
                 }}
               />
             )}
@@ -118,14 +122,14 @@ function FlowFolderChangeDialog(props) {
       </DialogContent>
 
       <DialogActions>
-        <LoadingButton
+        <Button
           onClick={handleConfirm}
           data-test="flow-folder-change-dialog-confirm-button"
           loading={isUpdateFlowFolderPending}
           disabled={!flow?.isOwner}
         >
           {formatMessage('flowFolderChangeDialog.confirm')}
-        </LoadingButton>
+        </Button>
       </DialogActions>
 
       {!flow?.isOwner && (

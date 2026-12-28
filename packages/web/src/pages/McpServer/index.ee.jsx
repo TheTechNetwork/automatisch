@@ -124,8 +124,15 @@ export default function McpServer() {
 
           {!isLoading && mcpServer && (
             <>
-              <Grid container sx={{ mb: 3 }} alignItems="center">
-                <Grid item xs>
+              <Grid
+                container
+                size={12}
+                sx={{
+                  alignItems: 'center',
+                  mb: 3,
+                }}
+              >
+                <Grid size="grow">
                   <Can I="manage" a="McpServer" passThrough>
                     {(allowed) => (
                       <EditableTypography
@@ -142,7 +149,7 @@ export default function McpServer() {
                 </Grid>
 
                 {isToolsTab && (
-                  <Grid item xs="auto">
+                  <Grid size="auto">
                     <Button
                       variant="contained"
                       color="primary"
@@ -191,8 +198,8 @@ export default function McpServer() {
                 )}
               </Grid>
 
-              <Grid container>
-                <Grid item xs>
+              <Grid container size={12}>
+                <Grid size="grow">
                   <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 2 }}>
                     <Tabs
                       variant={matchSmallScreens ? 'fullWidth' : undefined}

@@ -20,7 +20,12 @@ function SsoProviders() {
       <Divider>{formatMessage('loginPage.divider')}</Divider>
 
       <Paper sx={{ px: 2, py: 4 }}>
-        <Stack direction="column" gap={1}>
+        <Stack
+          direction="column"
+          sx={{
+            gap: 1,
+          }}
+        >
           {providers?.map((provider) => (
             <Button
               key={provider.id}

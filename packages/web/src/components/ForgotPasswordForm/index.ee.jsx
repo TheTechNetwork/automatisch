@@ -2,7 +2,7 @@ import * as React from 'react';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 import Alert from '@mui/material/Alert';
-import LoadingButton from '@mui/lab/LoadingButton';
+import Button from '@mui/material/Button';
 
 import useForgotPassword from 'hooks/useForgotPassword';
 import Form from 'components/Form';
@@ -59,7 +59,7 @@ export default function ForgotPasswordForm() {
             {formatMessage('forgotPasswordForm.instructionsSent')}
           </Alert>
         )}
-        <LoadingButton
+        <Button
           type="submit"
           variant="contained"
           color="primary"
@@ -69,7 +69,7 @@ export default function ForgotPasswordForm() {
           fullWidth
         >
           {formatMessage('forgotPasswordForm.submit')}
-        </LoadingButton>
+        </Button>
       </Form>
     </Paper>
   );

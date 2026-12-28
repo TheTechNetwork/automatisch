@@ -13,17 +13,31 @@ export default function NoResultFound() {
   const { isAuthenticated } = useAuthentication();
   const pageContent = (
     <Stack
-      justifyContent="center"
-      alignItems="center"
-      flex={1}
       spacing={1}
-      p={2}
-      mb={11}
+      sx={{
+        justifyContent: 'center',
+        alignItems: 'center',
+        flex: 1,
+        p: 2,
+        mb: 11,
+      }}
     >
-      <Typography variant="h1" color="primary" textAlign="center">
+      <Typography
+        variant="h1"
+        color="primary"
+        sx={{
+          textAlign: 'center',
+        }}
+      >
         404
       </Typography>
-      <Typography data-test="page-not-found-title" variant="body1" textAlign="center">
+      <Typography
+        data-test="page-not-found-title"
+        variant="body1"
+        sx={{
+          textAlign: 'center',
+        }}
+      >
         {formatMessage('notFoundPage.title')}
       </Typography>
       <Link to={isAuthenticated ? URLS.FLOWS : URLS.LOGIN}>

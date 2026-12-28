@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import LoadingButton from '@mui/lab/LoadingButton';
+import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import MuiTextField from '@mui/material/TextField';
 import Alert from '@mui/material/Alert';
@@ -143,7 +143,12 @@ function SamlConfiguration({ provider, providerLoading }) {
       resolver={yupResolver(getValidationSchema(formatMessage))}
       automaticValidation={false}
       render={({ formState: { errors, isDirty } }) => (
-        <Stack direction="column" gap={2}>
+        <Stack
+          direction="column"
+          sx={{
+            gap: 2,
+          }}
+        >
           <Switch
             name="active"
             label={formatMessage('authenticationForm.active')}
@@ -262,7 +267,7 @@ function SamlConfiguration({ provider, providerLoading }) {
               {formatMessage('authenticationForm.successfullySaved')}
             </Alert>
           )}
-          <LoadingButton
+          <Button
             type="submit"
             variant="contained"
             color="primary"
@@ -271,7 +276,7 @@ function SamlConfiguration({ provider, providerLoading }) {
             disabled={!isDirty}
           >
             {formatMessage('authenticationForm.save')}
-          </LoadingButton>
+          </Button>
         </Stack>
       )}
     />

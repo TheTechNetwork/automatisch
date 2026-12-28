@@ -209,7 +209,11 @@ export default function AddMcpActionDialog({ mcpServerId, onClose }) {
 
       {step === 'selectApp' && (
         <>
-          <Box px={3}>
+          <Box
+            sx={{
+              px: 3,
+            }}
+          >
             <FormControl
               variant="outlined"
               fullWidth
@@ -267,8 +271,12 @@ export default function AddMcpActionDialog({ mcpServerId, onClose }) {
 
                       <ListItemText
                         primary={app.name}
-                        primaryTypographyProps={{
-                          sx: { color: (theme) => theme.palette.text.primary },
+                        slotProps={{
+                          primary: {
+                            sx: {
+                              color: (theme) => theme.palette.text.primary,
+                            },
+                          },
                         }}
                       />
                     </ListItemButton>
@@ -281,14 +289,27 @@ export default function AddMcpActionDialog({ mcpServerId, onClose }) {
 
       {step === 'selectAction' && (
         <>
-          <Box px={3} pb={2}>
+          <Box
+            sx={{
+              px: 3,
+              pb: 2,
+            }}
+          >
             <Box
-              display="flex"
-              alignItems="center"
-              justifyContent="space-between"
-              mb={2}
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                mb: 2,
+              }}
             >
-              <Box display="flex" alignItems="center" gap={1}>
+              <Box
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 1,
+                }}
+              >
                 <AppIcon
                   color={selectedApp.primaryColor}
                   url={selectedApp.iconUrl}
@@ -314,7 +335,12 @@ export default function AddMcpActionDialog({ mcpServerId, onClose }) {
           </Box>
 
           {selectedApp?.supportsConnections && (
-            <Box px={3} pb={2}>
+            <Box
+              sx={{
+                px: 3,
+                pb: 2,
+              }}
+            >
               <Autocomplete
                 fullWidth
                 loading={isConnectionsLoading}
@@ -407,10 +433,12 @@ export default function AddMcpActionDialog({ mcpServerId, onClose }) {
                         />
                         <Box sx={{ flex: 1 }}>
                           <Box
-                            display="flex"
-                            alignItems="center"
-                            gap={1}
-                            mb={0.5}
+                            sx={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: 1,
+                              mb: 0.5,
+                            }}
                           >
                             <Typography
                               variant="subtitle1"
@@ -423,8 +451,10 @@ export default function AddMcpActionDialog({ mcpServerId, onClose }) {
                           </Box>
                           <Typography
                             variant="body2"
-                            color="text.secondary"
-                            sx={{ fontWeight: 'normal' }}
+                            sx={{
+                              color: 'text.secondary',
+                              fontWeight: 'normal',
+                            }}
                           >
                             {action.description}
                           </Typography>

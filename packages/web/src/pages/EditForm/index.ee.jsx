@@ -35,15 +35,31 @@ export default function EditForm() {
 
   return (
     <Container sx={{ py: 3, display: 'flex', justifyContent: 'center' }}>
-      <Grid container item xs={12} sm={10} md={9}>
-        <Grid container sx={{ mb: [2, 5] }} columnSpacing={1.5} rowSpacing={3}>
+      <Grid
+        container
+        size={{
+          xs: 12,
+          sm: 10,
+          md: 9,
+        }}
+      >
+        <Grid
+          container
+          size={12}
+          sx={{ mb: [2, 5] }}
+          columnSpacing={1.5}
+          rowSpacing={3}
+        >
           <Grid
             container
-            item
-            xs
-            sm
-            alignItems="center"
-            order={{ xs: 0, height: 80 }}
+            size={{
+              xs: 'grow',
+              sm: 'grow',
+            }}
+            sx={{
+              alignItems: 'center',
+              height: 56,
+            }}
           >
             <PageTitle>{formatMessage('editFormPage.title')}</PageTitle>
           </Grid>
@@ -56,7 +72,12 @@ export default function EditForm() {
           />
         )}
 
-        <Grid item xs={12} justifyContent="flex-end">
+        <Grid
+          size={12}
+          sx={{
+            justifyContent: 'flex-end',
+          }}
+        >
           <Form
             data-test="edit-form"
             onSubmit={handleFormUpdate}

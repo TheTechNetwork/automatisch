@@ -3,7 +3,7 @@ import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
 import throttle from 'lodash/throttle';
 import * as React from 'react';
-import { FixedSizeList } from 'react-window';
+import { List } from 'react-window';
 import { Typography } from '@mui/material';
 import SearchInput from 'components/SearchInput';
 import useFormatMessage from 'hooks/useFormatMessage';
@@ -19,7 +19,7 @@ const computeListHeight = (currentLength) => {
 };
 
 const Item = (props) => {
-  const { index, style, data, onOptionClick } = props;
+  const { index, style, data, onOptionClick, ariaAttributes } = props;
   const suboption = data[index];
   return (
     <ListItemButton
@@ -27,21 +27,24 @@ const Item = (props) => {
       divider
       onClick={(event) => onOptionClick(event, suboption)}
       data-test="power-input-suggestion-item"
-      key={index}
       style={style}
+      {...ariaAttributes}
     >
       <ListItemText
         primary={suboption.label}
-        primaryTypographyProps={{
-          variant: 'subtitle1',
-          title: 'Property name',
-          sx: { fontWeight: 700 },
-        }}
         secondary={typeof suboption.value === 'string' ? suboption.value : ''}
-        secondaryTypographyProps={{
-          variant: 'subtitle2',
-          title: 'Sample value',
-          noWrap: true,
+        slotProps={{
+          primary: {
+            variant: 'subtitle1',
+            title: 'Property name',
+            sx: { fontWeight: 700 },
+          },
+
+          secondary: {
+            variant: 'subtitle2',
+            title: 'Sample value',
+            noWrap: true,
+          },
         }}
       />
     </ListItemButton>
@@ -53,12 +56,8 @@ Item.propTypes = {
   style: PropTypes.object,
   data: PropTypes.array.isRequired,
   onOptionClick: PropTypes.func.isRequired,
+  ariaAttributes: PropTypes.object,
 };
-
-const renderItemFactory = ({ onOptionClick }) =>
-  function RenderItem(props) {
-    return <Item onOptionClick={onOptionClick} {...props} />;
-  };
 
 const Options = (props) => {
   const formatMessage = useFormatMessage();
@@ -74,13 +73,6 @@ const Options = (props) => {
       });
     },
     [data],
-  );
-  const renderItem = React.useMemo(
-    () =>
-      renderItemFactory({
-        onOptionClick,
-      }),
-    [onOptionClick],
   );
   const onSearchChange = React.useMemo(
     () =>
@@ -105,16 +97,14 @@ const Options = (props) => {
         <SearchInput onChange={onSearchChange} />
       </SearchInputWrapper>
 
-      <FixedSizeList
-        height={computeListHeight(filteredData.length)}
-        width="100%"
-        itemSize={LIST_ITEM_HEIGHT}
-        itemCount={filteredData.length}
+      <List
+        style={{ height: computeListHeight(filteredData.length) }}
+        rowComponent={Item}
+        rowCount={filteredData.length}
+        rowHeight={LIST_ITEM_HEIGHT}
+        rowProps={{ data: filteredData, onOptionClick }}
         overscanCount={2}
-        itemData={filteredData}
-      >
-        {renderItem}
-      </FixedSizeList>
+      />
 
       {filteredData.length === 0 && (
         <Typography sx={{ p: (theme) => theme.spacing(0, 0, 2, 2) }}>

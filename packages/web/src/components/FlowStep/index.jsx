@@ -101,7 +101,13 @@ function FlowStep(props) {
       }}
     >
       <Header>
-        <Stack direction="row" alignItems="center" gap={2}>
+        <Stack
+          direction="row"
+          sx={{
+            alignItems: 'center',
+            gap: 2,
+          }}
+        >
           <AppIconWrapper>
             <AppIcon
               url={app?.iconUrl}
@@ -114,14 +120,22 @@ function FlowStep(props) {
             </AppIconStatusIconWrapper>
           </AppIconWrapper>
 
-          <Stack direction="column" gap={0.5} sx={{ width: '100%' }}>
+          <Stack
+            direction="column"
+            sx={{
+              gap: 0.5,
+              width: '100%',
+            }}
+          >
             {app?.name && (
               <Typography
                 component={Stack}
                 direction="row"
                 variant="stepApp"
-                alignItems="center"
-                gap={0.5}
+                sx={{
+                  alignItems: 'center',
+                  gap: 0.5,
+                }}
               >
                 {app?.name}
               </Typography>

@@ -81,18 +81,33 @@ function AgentToolCard({ tool, agentId }) {
       <Card sx={{ mb: 2 }}>
         <CardContent>
           <Box
-            display="flex"
-            alignItems="center"
-            justifyContent="space-between"
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+            }}
           >
-            <Box display="flex" alignItems="center" gap={2}>
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 2,
+              }}
+            >
               {tool.type === 'app' && appData ? (
                 <>
                   <AppIcon url={appData.iconUrl} name={appData.name} />
                   <Box>
                     <Typography variant="h6">{appData.name}</Typography>
                     {actionNames.length > 0 && (
-                      <Box display="flex" gap={1} flexWrap="wrap" mt={1}>
+                      <Box
+                        sx={{
+                          display: 'flex',
+                          gap: 1,
+                          flexWrap: 'wrap',
+                          mt: 1,
+                        }}
+                      >
                         {actionNames.map((actionName, index) => (
                           <Chip
                             key={index}
@@ -116,7 +131,12 @@ function AgentToolCard({ tool, agentId }) {
               ) : (
                 <Box>
                   <Typography variant="h6">Unknown Tool</Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      color: 'text.secondary',
+                    }}
+                  >
                     Type: {tool.type}
                   </Typography>
                 </Box>

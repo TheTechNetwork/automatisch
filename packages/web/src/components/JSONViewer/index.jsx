@@ -46,7 +46,7 @@ function JSONViewer(props) {
     <JSONTree
       hideRoot
       data={data}
-      shouldExpandNode={(keyPath) => keyPath.length < 3}
+      shouldExpandNodeInitially={(keyPath) => keyPath.length < 3}
       invertTheme={false}
       theme={theme}
     />

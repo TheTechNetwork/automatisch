@@ -1,11 +1,19 @@
 import PropTypes from 'prop-types';
-import { Can as OriginalCan } from '@casl/react';
+import { AbilityProvider, Can as OriginalCan } from '@casl/react';
 import useCurrentUserAbility from 'hooks/useCurrentUserAbility';
 
-function Can(props) {
+function Can({ children, ...props }) {
   const currentUserAbility = useCurrentUserAbility();
 
-  return <OriginalCan ability={currentUserAbility} {...props} />;
+  return (
+    <AbilityProvider value={currentUserAbility}>
+      <OriginalCan {...props}>
+        {typeof children === 'function'
+          ? ({ isAllowed, ability }) => children(isAllowed, ability)
+          : children}
+      </OriginalCan>
+    </AbilityProvider>
+  );
 }
 
 Can.propTypes = {

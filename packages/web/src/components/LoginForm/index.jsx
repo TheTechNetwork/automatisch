@@ -4,7 +4,7 @@ import Paper from '@mui/material/Paper';
 import Link from '@mui/material/Link';
 import Alert from '@mui/material/Alert';
 import Typography from '@mui/material/Typography';
-import LoadingButton from '@mui/lab/LoadingButton';
+import Button from '@mui/material/Button';
 import useAuthentication from 'hooks/useAuthentication';
 import useCloud from 'hooks/useCloud';
 import * as URLS from 'config/urls';
@@ -109,7 +109,7 @@ function LoginForm() {
 
         {isError && renderError()}
 
-        <LoadingButton
+        <Button
           type="submit"
           variant="contained"
           color="primary"
@@ -119,7 +119,7 @@ function LoginForm() {
           data-test="login-button"
         >
           {formatMessage('loginForm.submit')}
-        </LoadingButton>
+        </Button>
       </Form>
     </Paper>
   );

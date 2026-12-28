@@ -14,6 +14,7 @@ function EditableTypography(props) {
     iconColor = 'inherit',
     disabled = false,
     prefixValue = '',
+    typographySx,
     ...typographyProps
   } = props;
 
@@ -63,7 +64,7 @@ function EditableTypography(props) {
   );
 
   let component = (
-    <Typography {...typographyProps}>
+    <Typography {...typographyProps} sx={typographySx}>
       {prefixValue}
       {children}
     </Typography>
@@ -101,6 +102,7 @@ EditableTypography.propTypes = {
   onConfirm: PropTypes.func,
   prefixValue: PropTypes.string,
   sx: PropTypes.object,
+  typographySx: PropTypes.object,
 };
 
 export default EditableTypography;

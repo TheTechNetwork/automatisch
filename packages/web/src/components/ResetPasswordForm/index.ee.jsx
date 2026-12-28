@@ -1,5 +1,5 @@
 import { yupResolver } from '@hookform/resolvers/yup';
-import LoadingButton from '@mui/lab/LoadingButton';
+import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 import Alert from '@mui/material/Alert';
@@ -131,7 +131,7 @@ export default function ResetPasswordForm() {
               }
             />
             {renderError()}
-            <LoadingButton
+            <Button
               type="submit"
               variant="contained"
               color="primary"
@@ -141,7 +141,7 @@ export default function ResetPasswordForm() {
               fullWidth
             >
               {formatMessage('resetPasswordForm.submit')}
-            </LoadingButton>
+            </Button>
           </>
         )}
       />

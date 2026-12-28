@@ -1,4 +1,4 @@
-import LoadingButton from '@mui/lab/LoadingButton';
+import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
 import Skeleton from '@mui/material/Skeleton';
 import Stack from '@mui/material/Stack';
@@ -99,16 +99,34 @@ export default function EditUser() {
 
   return (
     <Container sx={{ py: 3, display: 'flex', justifyContent: 'center' }}>
-      <Grid container item xs={12} sm={10} md={9}>
-        <Grid item xs={12} sx={{ mb: [2, 5] }}>
+      <Grid
+        container
+        size={{
+          xs: 12,
+          sm: 10,
+          md: 9,
+        }}
+      >
+        <Grid sx={{ mb: [2, 5] }} size={12}>
           <PageTitle data-test="edit-user-title">
             {formatMessage('editUserPage.title')}
           </PageTitle>
         </Grid>
 
-        <Grid item xs={12} justifyContent="flex-end" sx={{ pt: 5 }}>
+        <Grid
+          size={12}
+          sx={{
+            justifyContent: 'flex-end',
+            pt: 5,
+          }}
+        >
           {isUserLoading && (
-            <Stack direction="column" gap={2}>
+            <Stack
+              direction="column"
+              sx={{
+                gap: 2,
+              }}
+            >
               <Skeleton variant="rounded" height={55} />
               <Skeleton variant="rounded" height={55} />
               <Skeleton variant="rounded" height={55} />
@@ -137,8 +155,20 @@ export default function EditUser() {
               )}
               noValidate
               render={({ formState: { errors } }) => (
-                <Stack direction="column" gap={2}>
-                  <Stack direction="row" gap={2} mb={2} alignItems="center">
+                <Stack
+                  direction="column"
+                  sx={{
+                    gap: 2,
+                  }}
+                >
+                  <Stack
+                    direction="row"
+                    sx={{
+                      gap: 2,
+                      mb: 2,
+                      alignItems: 'center',
+                    }}
+                  >
                     <Typography variant="h6" noWrap>
                       {formatMessage('editUser.status')}
                     </Typography>
@@ -196,7 +226,7 @@ export default function EditUser() {
                     </Alert>
                   )}
 
-                  <LoadingButton
+                  <Button
                     type="submit"
                     variant="contained"
                     color="primary"
@@ -205,7 +235,7 @@ export default function EditUser() {
                     data-test="update-button"
                   >
                     {formatMessage('editUser.submit')}
-                  </LoadingButton>
+                  </Button>
                 </Stack>
               )}
             />

@@ -67,13 +67,23 @@ function AgentExecutionRow({ execution, agentId }) {
                   color={getStatusColor(execution.status)}
                   variant="outlined"
                 />
-                <Typography variant="caption" color="text.secondary">
+                <Typography
+                  variant="caption"
+                  sx={{
+                    color: 'text.secondary',
+                  }}
+                >
                   {formatMessage('agentExecution.createdAt', {
                     datetime: relativeCreatedAt,
                   })}
                 </Typography>
                 {finishedAt && (
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography
+                    variant="caption"
+                    sx={{
+                      color: 'text.secondary',
+                    }}
+                  >
                     •{' '}
                     {formatMessage('agentExecution.finishedAt', {
                       datetime: finishedAt.toRelative(),

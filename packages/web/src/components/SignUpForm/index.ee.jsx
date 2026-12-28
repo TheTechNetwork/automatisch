@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useNavigate } from 'react-router-dom';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
-import LoadingButton from '@mui/lab/LoadingButton';
+import Button from '@mui/material/Button';
 import Alert from '@mui/material/Alert';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -170,7 +170,7 @@ function SignUpForm() {
               </Alert>
             )}
 
-            <LoadingButton
+            <Button
               type="submit"
               variant="contained"
               color="primary"
@@ -180,7 +180,7 @@ function SignUpForm() {
               data-test="signUp-button"
             >
               {formatMessage('signupForm.submit')}
-            </LoadingButton>
+            </Button>
           </>
         )}
       />

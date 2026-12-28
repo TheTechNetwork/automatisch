@@ -83,41 +83,43 @@ export default function McpServerConnect({ mcpServerId }) {
               <TextField
                 fullWidth
                 value={getDisplayUrl()}
-                InputProps={{
-                  readOnly: true,
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      <Tooltip
-                        title={
-                          showToken
-                            ? formatMessage('mcpServerConnect.hideToken')
-                            : formatMessage('mcpServerConnect.showToken')
-                        }
-                      >
-                        <IconButton
-                          onClick={handleToggleTokenVisibility}
-                          edge="end"
-                          sx={{ mr: 0.5 }}
-                        >
-                          {showToken ? (
-                            <VisibilityOffIcon />
-                          ) : (
-                            <VisibilityIcon />
-                          )}
-                        </IconButton>
-                      </Tooltip>
-
-                      <Tooltip
-                        title={formatMessage('mcpServerConnect.copyUrl')}
-                      >
-                        <IconButton onClick={handleCopyUrl} edge="end">
-                          <ContentCopyIcon />
-                        </IconButton>
-                      </Tooltip>
-                    </InputAdornment>
-                  ),
-                }}
                 helperText={formatMessage('mcpServerConnect.description')}
+                slotProps={{
+                  input: {
+                    readOnly: true,
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <Tooltip
+                          title={
+                            showToken
+                              ? formatMessage('mcpServerConnect.hideToken')
+                              : formatMessage('mcpServerConnect.showToken')
+                          }
+                        >
+                          <IconButton
+                            onClick={handleToggleTokenVisibility}
+                            edge="end"
+                            sx={{ mr: 0.5 }}
+                          >
+                            {showToken ? (
+                              <VisibilityOffIcon />
+                            ) : (
+                              <VisibilityIcon />
+                            )}
+                          </IconButton>
+                        </Tooltip>
+
+                        <Tooltip
+                          title={formatMessage('mcpServerConnect.copyUrl')}
+                        >
+                          <IconButton onClick={handleCopyUrl} edge="end">
+                            <ContentCopyIcon />
+                          </IconButton>
+                        </Tooltip>
+                      </InputAdornment>
+                    ),
+                  },
+                }}
               />
             </Box>
 

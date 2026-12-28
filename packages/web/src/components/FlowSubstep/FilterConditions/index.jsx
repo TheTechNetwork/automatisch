@@ -120,7 +120,14 @@ function FilterConditions(props) {
 
   return (
     <React.Fragment>
-      <Stack sx={{ width: '100%' }} direction="column" spacing={2} mt={2}>
+      <Stack
+        direction="column"
+        spacing={2}
+        sx={{
+          mt: 2,
+          width: '100%',
+        }}
+      >
         {groups?.map((group, groupIndex) => (
           <React.Fragment key={groupIndex}>
             {groupIndex !== 0 && <Divider />}
@@ -133,16 +140,22 @@ function FilterConditions(props) {
             </Typography>
 
             {group?.and?.map((groupItem, groupItemIndex) => (
-              <Grid container key={`item-${groupItem.id}`}>
+              <Grid container size={12} key={`item-${groupItem.id}`}>
                 <Grid
                   container
                   spacing={2}
-                  item
-                  xs={12}
-                  sm={11}
                   sx={{ order: { xs: 2, sm: 1 } }}
+                  size={{
+                    xs: 12,
+                    sm: 11,
+                  }}
                 >
-                  <Grid item xs={12} md={4}>
+                  <Grid
+                    size={{
+                      xs: 12,
+                      md: 4,
+                    }}
+                  >
                     <InputCreator
                       schema={createStringArgument({
                         key: `or.${groupIndex}.and.${groupItemIndex}.key`,
@@ -153,7 +166,12 @@ function FilterConditions(props) {
                       disabled={editorContext.readOnly}
                     />
                   </Grid>
-                  <Grid item xs={12} md={4}>
+                  <Grid
+                    size={{
+                      xs: 12,
+                      md: 4,
+                    }}
+                  >
                     <InputCreator
                       schema={createDropdownArgument({
                         key: `or.${groupIndex}.and.${groupItemIndex}.operator`,
@@ -165,7 +183,12 @@ function FilterConditions(props) {
                       disabled={editorContext.readOnly}
                     />
                   </Grid>
-                  <Grid item xs={12} md={4}>
+                  <Grid
+                    size={{
+                      xs: 12,
+                      md: 4,
+                    }}
+                  >
                     <InputCreator
                       schema={createStringArgument({
                         key: `or.${groupIndex}.and.${groupItemIndex}.value`,
@@ -177,8 +200,19 @@ function FilterConditions(props) {
                     />
                   </Grid>
                 </Grid>
-                <Grid item xs={12} sm={1} sx={{ order: { xs: 1, sm: 2 } }}>
-                  <Stack justifyContent="center" alignItems="flex-end">
+                <Grid
+                  sx={{ order: { xs: 1, sm: 2 } }}
+                  size={{
+                    xs: 12,
+                    sm: 1,
+                  }}
+                >
+                  <Stack
+                    sx={{
+                      justifyContent: 'center',
+                      alignItems: 'flex-end',
+                    }}
+                  >
                     <IconButton
                       size="small"
                       edge="start"

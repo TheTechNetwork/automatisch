@@ -25,16 +25,20 @@ function NotificationCard(props) {
       <CardActionArea component={'a'} href={documentationUrl} target="_blank">
         <CardHeader
           title={name}
-          titleTypographyProps={{ variant: 'h6' }}
           subheader={subheader}
           sx={{ borderBottom: '1px solid', borderColor: 'divider' }}
+          slotProps={{
+            title: { variant: 'h6' },
+          }}
         />
 
         <CardContent>
           <Typography
             variant="body1"
-            color="text.secondary"
             dangerouslySetInnerHTML={{ __html: description }}
+            sx={{
+              color: 'text.secondary',
+            }}
           />
         </CardContent>
       </CardActionArea>

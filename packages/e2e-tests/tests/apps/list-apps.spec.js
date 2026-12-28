@@ -29,9 +29,9 @@ test.describe('Apps page', () => {
     });
 
     test('lists applications', async ({ applicationsPage }) => {
-      const appListItemCount = await applicationsPage.page
-        .getByTestId('app-list-item')
-        .count();
+      const appListItems = applicationsPage.page.getByTestId('app-list-item');
+      await expect(appListItems.first()).toBeVisible();
+      const appListItemCount = await appListItems.count();
       expect(appListItemCount).toBeGreaterThan(10);
 
       await applicationsPage.clickAway();

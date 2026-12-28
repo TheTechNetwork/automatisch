@@ -28,9 +28,15 @@ export default [
       react: reactPlugin,
       'react-hooks': reactHooksPlugin,
     },
+    settings: {
+      react: { version: 'detect' },
+    },
     rules: {
       ...reactPlugin.configs.recommended.rules,
-      ...reactHooksPlugin.configs.recommended.rules,
+      // The plugin's recommended set also has the React Compiler's rules, and this
+      // app doesn't use the compiler.
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
       'react/prop-types': 'warn',
       'react/react-in-jsx-scope': 'off',
     },

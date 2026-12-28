@@ -180,8 +180,11 @@ export default function AddMcpFlowDialog({ mcpServerId, onClose }) {
           {!isLoading && filteredFlows.length === 0 && (
             <Typography
               variant="body2"
-              color="text.secondary"
-              sx={{ textAlign: 'center', p: 2 }}
+              sx={{
+                color: 'text.secondary',
+                textAlign: 'center',
+                p: 2,
+              }}
             >
               {flowName
                 ? formatMessage('addMcpFlowDialog.noFlowsFound')
@@ -191,7 +194,13 @@ export default function AddMcpFlowDialog({ mcpServerId, onClose }) {
 
           {!isLoading && filteredFlows.length > 0 && (
             <Box>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+              <Typography
+                variant="body2"
+                sx={{
+                  color: 'text.secondary',
+                  mb: 1,
+                }}
+              >
                 {formatMessage('addMcpFlowDialog.selectFlow')}
               </Typography>
 
@@ -242,7 +251,13 @@ export default function AddMcpFlowDialog({ mcpServerId, onClose }) {
                             }}
                           >
                             <Box sx={{ mb: 1 }}>
-                              <Box display="flex" alignItems="center" gap={1}>
+                              <Box
+                                sx={{
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  gap: 1,
+                                }}
+                              >
                                 <Typography variant="h6" component="div">
                                   {flow.name}
                                 </Typography>

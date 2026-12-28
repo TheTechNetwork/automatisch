@@ -1,4 +1,4 @@
-import LoadingButton from '@mui/lab/LoadingButton';
+import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import Skeleton from '@mui/material/Skeleton';
@@ -94,14 +94,32 @@ export default function UserInterface() {
 
   return (
     <Container sx={{ py: 3, display: 'flex', justifyContent: 'center' }}>
-      <Grid container item xs={12} sm={10} md={9}>
-        <Grid item xs={12} sx={{ mb: [2, 5] }}>
+      <Grid
+        container
+        size={{
+          xs: 12,
+          sm: 10,
+          md: 9,
+        }}
+      >
+        <Grid sx={{ mb: [2, 5] }} size={12}>
           <PageTitle>{formatMessage('userInterfacePage.title')}</PageTitle>
         </Grid>
 
-        <Grid item xs={12} justifyContent="flex-end" sx={{ pt: 5 }}>
+        <Grid
+          size={12}
+          sx={{
+            justifyContent: 'flex-end',
+            pt: 5,
+          }}
+        >
           {configLoading && (
-            <Stack direction="column" gap={2}>
+            <Stack
+              direction="column"
+              sx={{
+                gap: 2,
+              }}
+            >
               <Skeleton variant="rounded" height={55} />
               <Skeleton variant="rounded" height={55} />
               <Skeleton variant="rounded" height={55} />
@@ -114,7 +132,12 @@ export default function UserInterface() {
               onSubmit={handleUserInterfaceUpdate}
               defaultValues={configWithDefaults}
             >
-              <Stack direction="column" gap={2}>
+              <Stack
+                direction="column"
+                sx={{
+                  gap: 2,
+                }}
+              >
                 <Typography variant="h4" gutterBottom={true}>
                   {formatMessage('userInterfacePage.generalTitle')}
                 </Typography>
@@ -160,7 +183,13 @@ export default function UserInterface() {
                   data-test="logo-svg-data-text-field"
                 />
 
-                <Typography variant="h4" gutterBottom={true} mt={3}>
+                <Typography
+                  variant="h4"
+                  gutterBottom={true}
+                  sx={{
+                    mt: 3,
+                  }}
+                >
                   {formatMessage('userInterfacePage.footerTitle')}
                 </Typography>
 
@@ -243,7 +272,7 @@ export default function UserInterface() {
                   data-test="logo-imprint-url-text-field"
                 />
 
-                <LoadingButton
+                <Button
                   type="submit"
                   variant="contained"
                   color="primary"
@@ -252,7 +281,7 @@ export default function UserInterface() {
                   data-test="update-button"
                 >
                   {formatMessage('userInterfacePage.submit')}
-                </LoadingButton>
+                </Button>
               </Stack>
             </Form>
           )}

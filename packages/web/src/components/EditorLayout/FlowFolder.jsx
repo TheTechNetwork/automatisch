@@ -23,7 +23,9 @@ export default function FlowFolder(props) {
       to={URLS.FOLDER_FLOWS(id)}
       variant="body1"
       noWrap
-      color="inherit"
+      sx={{
+        color: 'inherit',
+      }}
     >
       {!isLoading && name}
       {isLoading && (
