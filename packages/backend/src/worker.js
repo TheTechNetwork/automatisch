@@ -6,7 +6,12 @@ Sentry.init();
 import '@/config/orm.js';
 import '@/helpers/check-worker-readiness.js';
 import queues from '@/queues/index.js';
-import workers from '@/workers/index.js';
+import migrateRepeatableJobs from '@/helpers/migrate-repeatable-jobs.js';
+
+// The workers start as soon as they are imported, so migrate first.
+await migrateRepeatableJobs();
+
+const { default: workers } = await import('@/workers/index.js');
 
 process.on('SIGTERM', async () => {
   for (const queue of queues) {

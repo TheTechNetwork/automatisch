@@ -1,5 +1,5 @@
-import basicAuth from 'express-basic-auth';
 import appConfig from '@/config/app.js';
+import basicAuth from '@/helpers/basic-auth.js';
 
 const injectBullBoardHandler = async (app, serverAdapter) => {
   if (
@@ -15,10 +15,8 @@ const injectBullBoardHandler = async (app, serverAdapter) => {
   app.use(
     queueDashboardBasePath,
     basicAuth({
-      users: {
-        [appConfig.bullMQDashboardUsername]: appConfig.bullMQDashboardPassword,
-      },
-      challenge: true,
+      username: appConfig.bullMQDashboardUsername,
+      password: appConfig.bullMQDashboardPassword,
     }),
     serverAdapter.getRouter()
   );

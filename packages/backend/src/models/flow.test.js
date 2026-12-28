@@ -185,6 +185,70 @@ describe('Flow model', () => {
     expect(populateStatusPropertySpy).toHaveBeenCalledOnce();
   });
 
+  describe('status of flows read from the database', () => {
+    let flow, execution;
+
+    beforeEach(async () => {
+      const user = await createUser();
+      flow = await createFlow({ userId: user.id, active: true });
+      execution = await createExecution({ flowId: flow.id });
+      await createStep({ flowId: flow.id, type: 'trigger' });
+    });
+
+    it('should be set by queries for a list of flows', async () => {
+      const flows = await Flow.query().where({ id: flow.id });
+
+      expect(flows.map(({ status }) => status)).toStrictEqual(['published']);
+    });
+
+    it('should be set by queries for a single flow', async () => {
+      const foundFlow = await Flow.query().findById(flow.id);
+      const firstFlow = await Flow.query().where({ id: flow.id }).first();
+      const refetchedFlow = await flow.$query();
+
+      expect(foundFlow.status).toBe('published');
+      expect(firstFlow.status).toBe('published');
+      expect(refetchedFlow.status).toBe('published');
+    });
+
+    it('should be set by queries for a flow with its relations', async () => {
+      const joinedFlow = await Flow.query()
+        .withGraphJoined({ steps: true })
+        .findOne({ 'flows.id': flow.id });
+      const fetchedFlow = await Flow.query()
+        .withGraphFetched({ steps: true })
+        .findById(flow.id);
+
+      expect(joinedFlow.steps).toHaveLength(1);
+      expect(joinedFlow.status).toBe('published');
+      expect(fetchedFlow.steps).toHaveLength(1);
+      expect(fetchedFlow.status).toBe('published');
+    });
+
+    it('should be set by queries through a relation', async () => {
+      const relatedFlow = await execution.$relatedQuery('flow');
+      const executionWithFlow = await Execution.query()
+        .withGraphFetched({ flow: true })
+        .findById(execution.id);
+      const joinedExecution = await Execution.query()
+        .withGraphJoined({ flow: true })
+        .findOne({ 'executions.id': execution.id });
+
+      expect(relatedFlow.status).toBe('published');
+      expect(executionWithFlow.flow.status).toBe('published');
+      expect(joinedExecution.flow.status).toBe('published');
+    });
+
+    it('should not fail queries without a matching flow', async () => {
+      await flow.$query().patch({ active: false });
+
+      const missingFlow = await Flow.query().findOne({ active: true });
+
+      expect(missingFlow).toBeUndefined();
+      expect(await Flow.query().resultSize()).toBe(1);
+    });
+  });
+
   describe('lastInternalId', () => {
     it('should return internal ID of last execution when exists', async () => {
       const flow = await createFlow();

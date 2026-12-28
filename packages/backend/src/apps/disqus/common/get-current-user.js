@@ -3,7 +3,7 @@ const getCurrentUser = async ($) => {
     const { data: currentUser } = await $.http.get('/3.0/users/details.json');
     return currentUser;
   } catch (error) {
-    throw new Error('You are not authenticated.');
+    throw new Error('You are not authenticated.', { cause: error });
   }
 };
 

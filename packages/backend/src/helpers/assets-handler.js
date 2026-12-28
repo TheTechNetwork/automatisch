@@ -3,7 +3,7 @@ import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import YAML from 'yamljs';
+import YAML from 'yaml';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -41,7 +41,7 @@ const assetsHandler = async (app) => {
       `${__dirname}/../controllers/api/openapi.yaml`
     );
 
-    const swaggerDocument = YAML.load(swaggerPath);
+    const swaggerDocument = YAML.parse(fs.readFileSync(swaggerPath, 'utf8'));
 
     res.json(swaggerDocument);
   });

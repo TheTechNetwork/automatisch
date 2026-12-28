@@ -1,6 +1,6 @@
 import { ExpressAdapter } from '@bull-board/express';
 import { createBullBoard } from '@bull-board/api';
-import { BullMQAdapter } from '@bull-board/api/bullMQAdapter.js';
+import { BullMQAdapter } from '@bull-board/api/bullMQAdapter';
 import flowQueue from '@/queues/flow.js';
 import emailQueue from '@/queues/email.js';
 import deleteUserQueue from '@/queues/delete-user.ee.js';

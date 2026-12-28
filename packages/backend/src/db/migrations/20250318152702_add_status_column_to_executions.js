@@ -6,7 +6,7 @@ export const up = async (knex) => {
   const batchSize = 5000;
   let lastProcessedId = null;
 
-  // eslint-disable-next-line no-constant-condition
+   
   while (true) {
     const executionsBatch = await knex('executions')
       .select('id')

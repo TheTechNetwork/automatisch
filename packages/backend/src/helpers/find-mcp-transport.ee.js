@@ -5,6 +5,22 @@ import McpServer from '@/models/mcp-server.ee.js';
 import McpSession from '@/models/mcp-session.ee.js';
 import logger from '@/helpers/logger.js';
 
+const createTransport = (sessionId) =>
+  new StreamableHTTPServerTransport({ sessionIdGenerator: () => sessionId });
+
+/**
+ * The session is known in the database but not in this process, for example
+ * after a restart. The SDK has no public way to resume such a session and would
+ * answer "Server not initialized", so mark it as initialized ourselves.
+ */
+const restoreTransport = (sessionId) => {
+  const transport = createTransport(sessionId);
+  transport._webStandardTransport.sessionId = sessionId;
+  transport._webStandardTransport._initialized = true;
+
+  return transport;
+};
+
 export default async function findMcpTransport(request, response, next) {
   const sessionIdHeader = request.headers['mcp-session-id'];
   const isInitRequest = request.body?.method === 'initialize';
@@ -45,8 +61,7 @@ export default async function findMcpTransport(request, response, next) {
       }`
     );
 
-    transport = new StreamableHTTPServerTransport({});
-    transport.sessionId = sessionId;
+    transport = createTransport(sessionId);
 
     server = await createMcpServer(mcpServer.id);
     server.onclose = async () => {
@@ -94,8 +109,7 @@ export default async function findMcpTransport(request, response, next) {
       transport = runtime.transport;
       server = runtime.server;
     } else {
-      transport = new StreamableHTTPServerTransport({});
-      transport.sessionId = sessionId;
+      transport = restoreTransport(sessionId);
 
       server = await createMcpServer(mcpServer.id);
       server.onclose = async () => {

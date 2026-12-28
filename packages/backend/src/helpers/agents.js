@@ -1,12 +1,9 @@
-import { AgentExecutor, createToolCallingAgent } from 'langchain/agents';
+import { createAgent } from 'langchain';
 import { ChatAnthropic } from '@langchain/anthropic';
 import { ChatOpenAI } from '@langchain/openai';
 import { tool } from '@langchain/core/tools';
-import {
-  ChatPromptTemplate,
-  MessagesPlaceholder,
-} from '@langchain/core/prompts';
 import { HumanMessage, AIMessage } from '@langchain/core/messages';
+import { GraphRecursionError } from '@langchain/langgraph';
 
 import { generateSchemaOutOfActionArguments } from '@/helpers/mcp.ee.js';
 import Config from '@/models/config.js';
@@ -21,9 +18,48 @@ const providers = {
 };
 
 const defaultModels = {
-  anthropic: 'claude-3-5-sonnet-20241022',
+  anthropic: 'claude-sonnet-5-6',
   openai: 'gpt-4o',
 };
+
+// Claude Sonnet 5.6 rejects requests that set a temperature.
+const defaultModelOptions = {
+  anthropic: { maxTokens: 16000 },
+  openai: { temperature: 0 },
+};
+
+// Every iteration is a model call followed by its tool calls.
+const MAX_ITERATIONS = 15;
+const RECURSION_LIMIT = MAX_ITERATIONS * 2 + 1;
+
+/**
+ * Keep the shape flows already use: a string, or a list of text blocks.
+ * Models that reason also return reasoning blocks, which are left out.
+ */
+function getOutput(message) {
+  if (!Array.isArray(message.content)) {
+    return message.content;
+  }
+
+  return message.content.filter(({ type }) => type === 'text');
+}
+
+async function invokeAgent(agent, messages) {
+  try {
+    const result = await agent.invoke(
+      { messages },
+      { recursionLimit: RECURSION_LIMIT }
+    );
+
+    return getOutput(result.messages.at(-1));
+  } catch (error) {
+    if (error instanceof GraphRecursionError) {
+      return 'Agent stopped due to max iterations.';
+    }
+
+    throw error;
+  }
+}
 
 export async function getAgentTools(agentId) {
   const agentTools = await AgentTool.query().where({ agent_id: agentId });
@@ -111,24 +147,19 @@ export default async function runAgent(agent, { prompt, messages }) {
   const llm = new ProviderClass({
     model: defaultModel,
     apiKey: providerApiKey,
-    temperature: 0,
+    ...defaultModelOptions[provider],
   });
 
-  // Handle conversation mode with message history
-  let promptTemplate;
-  let invokeParams;
+  const conversation = [];
   let userPrompt;
 
   if (messages && messages.length > 0) {
     // Conversation mode with history
-    const chatHistory = [];
-
-    // Convert all messages except the last one to chat history
     for (const message of messages.slice(0, -1)) {
       if (message.role === 'user') {
-        chatHistory.push(new HumanMessage(message.content));
+        conversation.push(new HumanMessage(message.content));
       } else if (message.role === 'assistant') {
-        chatHistory.push(new AIMessage(message.content));
+        conversation.push(new AIMessage(message.content));
       }
     }
 
@@ -139,57 +170,28 @@ export default async function runAgent(agent, { prompt, messages }) {
     }
 
     userPrompt = latestMessage.content;
-
-    // Create prompt template with message history
-    promptTemplate = ChatPromptTemplate.fromMessages([
-      ['system', '{system_instructions}'],
-      new MessagesPlaceholder('chat_history'),
-      ['human', '{input}'],
-      new MessagesPlaceholder('agent_scratchpad'),
-    ]);
-
-    invokeParams = {
-      input: userPrompt,
-      system_instructions: agent.instructions || 'You are a helpful assistant.',
-      chat_history: chatHistory,
-    };
   } else {
     // Simple mode with just a prompt
     userPrompt = prompt;
-
-    promptTemplate = ChatPromptTemplate.fromMessages([
-      ['system', '{system_instructions}'],
-      ['human', '{input}'],
-      ['placeholder', '{agent_scratchpad}'],
-    ]);
-
-    invokeParams = {
-      input: userPrompt,
-      system_instructions: agent.instructions || 'You are a helpful assistant.',
-    };
   }
 
-  const toolCallingAgent = await createToolCallingAgent({
-    llm,
-    tools,
-    prompt: promptTemplate,
-  });
+  conversation.push(new HumanMessage(userPrompt));
 
-  const agentExecutor = new AgentExecutor({
-    agent: toolCallingAgent,
+  const toolCallingAgent = createAgent({
+    model: llm,
     tools,
-    verbose: false,
+    systemPrompt: agent.instructions || 'You are a helpful assistant.',
   });
 
   try {
-    const result = await agentExecutor.invoke(invokeParams);
+    const output = await invokeAgent(toolCallingAgent, conversation);
 
     const executionData = {
-      output: result.output,
-      intermediateSteps: result.intermediateSteps || [],
+      output,
+      intermediateSteps: [],
     };
 
-    const outputText = result.output?.[0]?.text || result.output;
+    const outputText = output?.[0]?.text || output;
 
     await agent.$relatedQuery('agentExecutions').insert({
       agentId: agent.id,
@@ -211,6 +213,8 @@ export default async function runAgent(agent, { prompt, messages }) {
       finishedAt: new Date().toISOString(),
     });
 
-    throw new Error(`Agent execution failed: ${error.message}`);
+    throw new Error(`Agent execution failed: ${error.message}`, {
+      cause: error,
+    });
   }
 }

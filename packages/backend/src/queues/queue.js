@@ -35,10 +35,11 @@ const queueOnError = (error, queueName) => {
 const addScheduler = (queueName, queue) => {
   const everydayAtOneOclock = '0 1 * * *';
 
-  queue.add(queueName, null, {
-    jobId: queueName,
-    repeat: {
-      pattern: everydayAtOneOclock,
-    },
-  });
+  queue
+    .upsertJobScheduler(
+      queueName,
+      { pattern: everydayAtOneOclock },
+      { name: queueName, data: null }
+    )
+    .catch((error) => queueOnError(error, queueName));
 };

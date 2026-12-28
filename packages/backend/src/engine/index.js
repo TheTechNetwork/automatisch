@@ -150,24 +150,31 @@ const runInBackground = async (options) => {
     jobName = `resume-flow`;
   }
 
-  await flowQueue.add(
-    jobName,
-    {
-      flowId,
-      request,
-      resumeStepId,
-      resumeExecutionId,
-      testRun,
-      triggeredByRequest,
-    },
-    {
-      jobId,
-      repeat,
-      delay,
-      removeOnComplete: REMOVE_AFTER_7_DAYS_OR_50_JOBS,
-      removeOnFail: REMOVE_AFTER_30_DAYS_OR_150_JOBS,
-    }
-  );
+  const jobData = {
+    flowId,
+    request,
+    resumeStepId,
+    resumeExecutionId,
+    testRun,
+    triggeredByRequest,
+  };
+
+  const jobOptions = {
+    removeOnComplete: REMOVE_AFTER_7_DAYS_OR_50_JOBS,
+    removeOnFail: REMOVE_AFTER_30_DAYS_OR_150_JOBS,
+  };
+
+  if (repeat) {
+    await flowQueue.upsertJobScheduler(jobId, repeat, {
+      name: jobName,
+      data: jobData,
+      opts: jobOptions,
+    });
+
+    return;
+  }
+
+  await flowQueue.add(jobName, jobData, { ...jobOptions, jobId, delay });
 };
 
 const Engine = {
